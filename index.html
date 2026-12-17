@@ -22,7 +22,7 @@ const PROFILE = {
   phone: ""
 };
 
-// 项目目录 · 01–03 为完整项目，04 和 05 可直接填写。ready 为 true 且已有正文才打印独立页。
+// 项目目录 · 各项目依次排版，追加项目需提供正文并启用。
 const PORTFOLIO_PROJECTS = [
   {
     id: "01", layout: "feature", title: "噔噔", en: "DengDeng", category: "桌面仿生 AI 陪伴台灯",
@@ -118,24 +118,119 @@ const PORTFOLIO_PROJECTS = [
   },
   {
     id: "03", layout: "tracking", title: "Rig-Arm", en: "FACE TRACKING", ready: true,
-    subtitle: "五轴桌面机械臂人脸追踪与语音交互",
-    intro: "人在桌前左右移动、俯身或抬头，五轴机械臂末端实时平滑跟随，同步支持语音 MCP 调度与示教回放。",
-    structure: "白色 3D 打印五轴桌面机械臂（Rig-Arm）实机随动演示",
-    role: "工程定位与自研边界",
-    foundation: "容器化部署 xiaozhi 语音后端。\n人脸检测采用 esp-dl 与 YuNet。",
-    description: "主导 ESP32-S3 五轴 CLIK 无堆求解\n（热启动典型 <1 ms）和 50 Hz 卡尔曼跟随。\n实现临界阻尼、IMU 和堵转保护、AES-GCM\n加密视觉流、MCP 动作工具与离线仿真回放。",
-    control: {
-      title: "硬核控制架构与全栈工程纵深",
-      lead: "相机随机械臂一起移动。先还原曝光瞬间的关节姿态，再计算下一步该往哪里转。",
-      cards: [
-        {metric:"<1 ms", title:"五轴逆运动学 CLIK",
-         body:"在 ESP32-S3（240 MHz）上用 C++ 实现\n解析雅可比与加权阻尼最小二乘（DLS）。\n求解零堆分配。热启动典型迭代 5–15 步，\n耗时 <1 ms。冷启动用两个初值，通常 <3 ms。"},
-        {metric:"50 Hz", title:"卡尔曼与曝光对齐",
-         body:"每 20 ms 规划一次。五轴独立缓存关节角，\n按曝光时刻在各自的环形缓冲区内插值。\n卡尔曼滤波采用恒速模型与连续白加速度噪声，\n配合临界阻尼和三级限幅，减少抖动与过冲。"},
-        {metric:"20+ 套", title:"硬件在环护栏与离线仿真",
-         body:"校验末端三维包络与软限位，监测舵机堵转及\n跟随误差。头部 IMU 检出碰撞或异常自旋后\n锁存停机。用 20 多套 C++ 和 Python 测试\n在宿主机回放轨迹，验证运动边界和保护逻辑。"},
-        {metric:"MCP", title:"隐私视觉与语音调度",
-         body:"灰度图经 AES-GCM 认证加密后传至 PC，PC 只回传目标坐标。语音 Agent 通过 MCP 启动追踪、录制示教和回放动作。用 50 Hz 离线回放验证多源控制权切换。"}
+    "subtitle": "五轴桌面机械臂人脸追踪与语音交互",
+    "intro": "说声「看着我」，机械臂的视线就跟着你移动。",
+    "range": "水平 ±35° · 俯仰 ±28°",
+    "effect": "广角五轴立体跟随",
+    "structure": "ESP32-S3 单芯片端侧视觉推理",
+    "privacy": "人脸跟随无需电脑，图像只在设备上处理。\n语音交互由原厂联网服务提供。",
+    "role": "开源基线与个人贡献",
+    "repo": {
+      "url": "https://github.com/daij8708-ship-it/rig_omni-face-follow",
+      "license": "Apache 2.0",
+      "revision": "8031807ef266b3dae32f061862aaebd6f02cf182",
+      "upstream": "https://github.com/LuwuDynamics/rig_arm/tree/40b5d0337e72e301a8fe4a16eb2292a5a5dc30dd",
+      "base": "LuwuDynamics/rig_arm"
+    },
+    "foundation": "沿用配网、自检、标定与语音对话。",
+    "description": "端侧视觉、50 Hz 五轴协同控制、\n安全状态机和语音 MCP 工具接入。",
+    "response": "问「还在跟着我吗」查询状态，\n说「别跟了」让机械臂平稳回位。",
+    "control": {
+      "title": "端侧视觉与五轴运动控制",
+      "lead": "ESP32-S3 单芯片端侧视觉推理 · 50 Hz 五轴协同控制 · 语音 MCP 交互",
+      "cards": [
+        {
+          "title": "端侧深度学习视觉算法",
+          "body": "在 ESP32-S3 上部署两级轻量人脸检测模型。\n隔离视觉与语音推理库，调度 PSRAM，\n让机械臂无需电脑就能在本地锁定人脸。"
+        },
+        {
+          "title": "五轴协同控制与平滑轨迹",
+          "body": "卡尔曼滤波估计目标的移动方向和速度。\n以 50 Hz 规划临界阻尼轨迹，逐级限幅，\n让肩、肘、腕转向自然，启停平稳。"
+        },
+        {
+          "title": "正逆运动学求解与防奇异保护",
+          "body": "正逆运动学交叉校验每个目标姿态。\n在广角跟随范围内为肘部保留弯曲余量，\n避开奇异位形与关节极限。"
+        },
+        {
+          "title": "交互状态机与多维安全保护",
+          "body": "人离开后先缓停，轻扫寻找，再自主回位。\nIMU 监测冲击和自旋，舵机堵转时停机。\n运动中轻触机身即可急停并锁定。"
+        }
+      ],
+      "proof": [
+        [
+          "117万+",
+          "运动学网格点通过验证"
+        ],
+        [
+          "0.54°",
+          "量化后峰值视线误差"
+        ],
+        [
+          "15,943",
+          "通过净空验证的仿真姿态"
+        ]
+      ],
+      "notes": [
+        {
+          "title": "端侧推理与目标锁定",
+          "path": "main/boards/arm/face_follow/components.cmake",
+          "rows": [
+            [
+              "稳定选人",
+              "ESP-DL 先筛选人脸候选，再精排确认。连续两帧确认同一目标，跟随时优先选择靠近上一位置的人脸。"
+            ],
+            [
+              "资源调度",
+              "在编译时隔离视觉与语音推理库的 12 组同名卷积符号。将视觉推理区、图像缓冲区和任务栈放入 PSRAM，保留原有语音任务的内存分配方式。"
+            ]
+          ]
+        },
+        {
+          "title": "曝光对齐与五轴轨迹规划",
+          "path": "main/boards/arm/face_follow/tracking.h",
+          "rows": [
+            [
+              "对齐视线",
+              "用带时间戳的关节反馈还原拍摄瞬间的机头朝向，再用卡尔曼滤波估计水平、俯仰两个方向的运动。"
+            ],
+            [
+              "五轴联动",
+              "每秒规划 50 次轨迹，分别限制速度、加速度和加加速度。肩、肘、腕协同分配动作，水平转至 ±35° 时仍保留 ±28° 的俯仰范围。"
+            ]
+          ]
+        },
+        {
+          "title": "语音调度与安全保护",
+          "path": "main/boards/arm/face_follow/controller.h",
+          "rows": [
+            [
+              "语音调度",
+              "语音 Agent 通过 MCP 工具启动跟随、查询状态或停止并回位。人脸检测与运动规划在设备上运行，跟随图像不外传。"
+            ],
+            [
+              "状态切换",
+              "确认目标后开始跟随。目标离开时先保持位置，持续确认画面无人后才小幅扫视，仍无人则回位待机。"
+            ],
+            [
+              "急停保护",
+              "结合 IMU 和舵机反馈检测异常。发生堵转、连续冲击或异常自旋时停机。运动中轻触机身触发急停并锁定，禁止自动回位。"
+            ]
+          ]
+        },
+        {
+          "title": "工作空间与离线仿真验证",
+          "path": "README_FACE_FOLLOW.md",
+          "rows": [
+            [
+              "视线误差",
+              "仓库记录中，三组零点共 1,179,783 个运动学网格点通过验证。编码器量化后的峰值视线误差为 0.5431°，页面取两位小数。"
+            ],
+            [
+              "机械净空",
+              "MuJoCo 对 15,943 个离散姿态逐一检查，所测 14 对碰撞体均未接触。结果来自离线模型，未计入实机装配误差、负载变形或外接线束。"
+            ]
+          ]
+        }
       ]
     },
     clip: {src:"media/rig_arm_face_track.mp4",poster:"rigCover",duration:"00:21"},
@@ -145,18 +240,6 @@ const PORTFOLIO_PROJECTS = [
       {key:"rigDown",  title:"低头跟随", at:9.3},
       {key:"rigUp",    title:"抬头跟随", at:11.2}
     ]
-  },
-  {
-    id: "04", title: "陆吾 XGO Duck", en: "桌面仿生小鸭机器人", ready: false,
-    openingLine: "", // 角色开场白，可留空
-    role: "", intro: "", tags: [], highlights: [], result: "",
-    image: "", caption: ""
-  },
-  {
-    id: "05", title: "双轮平衡车机器人", en: "", ready: false,
-    openingLine: "", // 角色开场白，可留空
-    role: "", intro: "", tags: [], highlights: [], result: "",
-    image: "", caption: ""
   }
 ];
 
@@ -185,18 +268,18 @@ button{border:none;background:transparent;padding:0;cursor:pointer;display:inlin
 button:focus-visible,a:focus-visible{outline:3px solid #ab7835;outline-offset:3px;z-index:2}
 .printOnly,.project:not(.active),p:empty{display:none}
 .wrap{width:min(1248px,91%);margin-inline:auto}
-header,.identity,.tools,#print,.matrix button,.heroText .role,.stats>div>div,.stageNote,.jumps,.kicker,.mapNote,.flow,.more,footer,footer span,.bar,.controls,.run>span{display:flex;align-items:center}
+header,.identity,.tools,#print,.matrix button,.heroText .role,.stats>div>div,.stageNote,.jumps,.kicker,.mapNote,.flow,footer,footer span,.bar,.controls,.run>span{display:flex;align-items:center}
 header,footer,.mapNote,.stageNote,.bar{justify-content:space-between}
 header{padding:25px 0;gap:18px}
 .identity{gap:14px}.identity svg{flex:none}.intent,.contact{font-size:13px;color:var(--soft);margin-top:4px}
 .tools{gap:26px;justify-content:flex-end;max-width:55%}.contact{margin:0;text-align:right;overflow-wrap:anywhere}
 #print{gap:10px;white-space:nowrap;background:var(--ink);color:white;font-size:14px;font-weight:550;padding:0 20px;border-radius:6px;height:44px}
 #print:hover{background:#45433e}
-.matrix{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);margin-bottom:20px}
-.matrix button{position:relative;gap:12px;font-size:15px;height:54px;color:#595a58;border-bottom:1px solid var(--line)}
+.matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(30%,200px),1fr));border-top:1px solid var(--line);margin-bottom:20px}
+.matrix button{position:relative;justify-content:center;white-space:nowrap;gap:12px;font-size:15px;height:54px;color:#595a58;border-bottom:1px solid var(--line)}
 .matrix button i{font-size:13px;color:#74756e}
 .matrix button[aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px var(--gold)}
-.matrix button[aria-pressed=true] i{color:var(--gold)}.matrix button:hover,.jumps a:hover,.more button:hover,footer a:hover{color:var(--gold);background:#ecebe5}
+.matrix button[aria-pressed=true] i{color:var(--gold)}.matrix button:hover,.jumps a:hover,footer a:hover{color:var(--gold);background:#ecebe5}
 .hero{display:grid;grid-template-columns:43% 57%;color:#faf9f4;background:#202325;border-radius:12px;overflow:hidden}
 .heroText{display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,4vw,62px)}
 .kicker{color:var(--gold);font-size:14px;letter-spacing:.105em;font-weight:600;line-height:1.5;gap:14px}
@@ -248,15 +331,15 @@ header{padding:25px 0;gap:18px}
 .boards{gap:24px;margin:36px 0 60px}
 .boards .photo{border:1px solid var(--line);background:#fff}
 .boards img{aspect-ratio:1.42;object-fit:contain}
-.boards i,.more i{margin-right:6px}.boards p{font-size:15px}
-.more{border-block:1px solid var(--line);margin-top:50px;justify-content:space-between;font-size:15px;gap:8px}
-.more button{padding:19px 6px}
+.boards i{margin-right:6px}.boards p{font-size:15px}
+
+
 footer{padding:35px 0 52px;font-size:14px}footer a{display:flex;align-items:center;min-height:44px}footer span{gap:12px}footer svg{height:26px;width:26px}
-.pending{display:flex;justify-content:space-between;align-items:center;padding:7%;color:white;background:#222628;border-radius:12px}
-.pending>div:last-child{font:normal 18vw/1 var(--mono);color:#ffffff16}
-.pending h2{font-size:clamp(36px,4.4vw,68px);margin:30px 0 12px}
-.pending .kicker,.pending button{color:var(--glint)}.pending p{color:#ccc;margin:18px 0 38px}
-.pending button{min-height:44px;gap:10px}.compact{margin:42px 0;max-width:900px;overflow-wrap:anywhere}
+
+
+
+
+.compact{margin:42px 0;max-width:900px;overflow-wrap:anywhere}
 .compact p,.compact figure,.compact ul,.tags{margin:22px 0}.compact .character{color:var(--gold);font-weight:500}.tags{color:var(--gold)}.compact img{max-height:580px;object-fit:contain}
 .locked{overflow:hidden}dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:#131516;color:white}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -269,7 +352,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 @media screen and (max-width:1050px){
  .wrap{width:93%}.heroText{padding:32px}.hero{grid-template-columns:45% 55%}.title{gap:12px}.title h2{font-size:56px}
  .heroText p{font-size:14px}.stats>div{padding:0 6%}.stats p{font-size:13px}.stats b{font-size:13px}
- .assembly{gap:3%}.more{font-size:13px}
+ .assembly{gap:3%}
  .assembly{grid-template-columns:1fr 1fr}.tools{gap:10px}
 }
 @media screen and (max-width:800px){
@@ -281,11 +364,11 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .jumps a{font-size:13px;padding:12px 4px}.page:not(.cover){margin-top:56px}
  .pair,.assembly{display:block}.pair>div+div,.detail{margin-top:28px}
  .assembly{margin:36px 0}.duo{gap:12px}.schematic{padding:14px}.mapNote{font-size:12px;display:grid;gap:6px;padding:0}
- .boards,.more{display:flex;flex-wrap:wrap}.boards>div{display:grid;grid-template-columns:40% 1fr;column-gap:18px;grid-template-rows:auto 1fr}
+ .boards{display:flex;flex-wrap:wrap}.boards>div{display:grid;grid-template-columns:40% 1fr;column-gap:18px;grid-template-rows:auto 1fr}
  .boards .photo{grid-row:1/3}.boards h3{margin:0 0 6px}.boards p{font-size:14px}
- .more{justify-content:flex-start;column-gap:20px;padding:16px 0}
- .more b{width:100%}.more button{padding:8px 0;min-height:44px}
- .pending>div:last-child{display:none}
+ 
+ 
+ 
 }
 @media screen and (max-width:620px){
  header{display:grid;grid-template-columns:1fr auto;gap:8px;position:relative;padding-bottom:38px}
@@ -293,9 +376,9 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  #print{font-size:12px;padding:0 12px;gap:5px;height:44px}#print svg{width:15px}.tools{max-width:none}
  .contact{position:absolute;bottom:11px;left:0;font-size:11px;text-align:left;max-width:100%}header:has(.contact.personal){display:flex;flex-wrap:wrap;padding-bottom:16px}
  header:has(.contact.personal) .tools{max-width:100%;width:100%;justify-content:space-between}.contact.personal{position:static}
- .matrix{grid-template-columns:repeat(6,1fr);margin-bottom:13px}
- .matrix button{grid-column:span 2;font-size:12px;height:44px;gap:4px}.matrix button:nth-child(n+4){grid-column:span 3}.matrix button i{font-size:10px}
- .hero,.pending{border-radius:8px}.heroText{padding:24px 21px}.title h2{font-size:50px}.title span{font-size:22px}
+ .matrix{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:13px}
+ .matrix button{font-size:13px;height:46px;gap:6px}.matrix button i{font-size:11px}
+ .hero{border-radius:8px}.heroText{padding:24px 21px}.title h2{font-size:50px}.title span{font-size:22px}
  .heroText .kicker{font-size:11.5px}.role{font-size:11px}.primary .lens{top:12px;right:12px}
  .viewer{aspect-ratio:auto}.primary{position:relative;aspect-ratio:4/3;height:auto}.film{position:static;justify-content:space-between;background:#2b2f30;border:0;border-radius:0;font-size:12px}.primary .lens{width:36px;height:36px}.film span{min-width:77px}.film button{height:44px;width:44px}
  .stats strong{font-size:26px}.stats p{font-size:12px}.stats b{font-size:12px}.stats>div>div{gap:7px}
@@ -303,9 +386,9 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  p,dd,li{font-size:15px}.heading{margin-bottom:24px}.heading h2{font-size:27px}.kicker{font-size:12px}
  .duo{grid-template-columns:1fr;gap:20px}.stack p{font-size:14px;display:block;margin:10px 0}.stack b{margin-right:12px}.boards{margin:28px 0 38px}.boards h3{font-size:17px}.boards p{font-size:13px;line-height:1.65}
  .mapButton .map:not(.narrowMap){display:none}.mapButton .narrowMap{display:block}.mapButton .lens{opacity:1;top:4px;bottom:auto;right:0;width:28px;height:28px}.jumps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;text-align:center}.jumps a{grid-column:span 2}.jumps a:nth-child(n+4){grid-column:span 3}.mapButton .lens svg{width:16px}
- .more{margin-top:20px}footer{font-size:12px}.stageNote{font-size:12px}.pending{min-height:320px}
+ footer{font-size:12px}.stageNote{font-size:12px}
 }
-@media screen and (max-width:370px){.matrix button{font-size:11px}.matrix button i{display:none}#print{padding:0 8px}#print svg{display:none}.flow{font-size:12px}.stats b{font-size:11px}.stats strong{font-size:23px}}
+@media screen and (max-width:370px){.matrix button{font-size:12px;gap:4px}.matrix button i{font-size:10px}#print{padding:0 8px}#print svg{display:none}.flow{font-size:12px}.stats b{font-size:11px}.stats strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @page{size:A4 portrait;margin:0}
@@ -323,7 +406,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .run svg{width:7mm;height:7mm;margin-right:3mm}
  .folio{position:absolute;bottom:9mm;left:15mm;right:15mm;color:var(--soft);border-top:1px solid var(--line);padding-top:3mm}
  .folio span:last-child,.run span:last-child{font-size:9pt;letter-spacing:.08em}
- .photo,.mapButton,.more button{cursor:default}
+ .photo,.mapButton{cursor:default}
  .photo{border-radius:1.7mm}
  .photo img{transform:none!important}
  .kicker,.heroText .kicker{font-size:9pt;gap:3mm;color:var(--gold)}
@@ -354,8 +437,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .mapNote{font-size:8.2pt;gap:1mm;padding:0 1.5mm;margin:2mm 0 0}
  .stack{margin:3mm 0 0}.stack p{font-size:9.1pt;grid-template-columns:13mm 1fr;gap:1mm;line-height:1.55;margin:1mm 0}
  .boards{gap:4mm;margin:3.5mm 0 5mm}.boards h3{font-size:11pt}.boards p{font-size:9pt;line-height:1.55}
- .more{position:absolute;bottom:23mm;left:15mm;right:15mm;font-size:8.2pt;gap:1mm;margin:0;padding:3.5mm 0;background:#f4f3ee}
- .more b{padding-left:2mm}.more button{padding:0 2mm 0 0;font-size:8.2pt}.more i{margin-right:1mm}
+ 
+ 
  .compact h2{margin:5mm 0}.compact p,.compact figure,.compact ul,.tags{margin:5mm 0}
  .compact img{max-height:114mm}.compact li{margin-bottom:2mm}
 }
@@ -518,9 +601,9 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .chapterBody .page+.page{margin-top:50px;border-top:1px solid var(--line);padding-top:42px}
  .chapterBody .page>.heading>.kicker{display:none}
  .chapterBody .page>.heading h2{margin-top:0}
- .onlyPrintIndex{display:none}
- .moreOnWeb .more{border-top:0;margin:0}
- .moreOnWeb .more button{min-height:44px}
+ 
+ 
+ 
  .photo,.mapButton{cursor:zoom-in}
  .photo:not(.primary):hover img{transform:none}
 }
@@ -560,17 +643,17 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .chapterBody .page+.page{margin-top:31px;padding-top:29px}
  .chapterBody{padding:24px 0 35px}
  .chapters{margin-top:28px}
- .moreOnWeb .more{display:grid;grid-template-columns:1fr 1fr;padding:18px 0 9px;gap:0 12px}
- .moreOnWeb .more b{grid-column:1/-1;margin-bottom:5px}
- .moreOnWeb .more button{justify-content:flex-start;font-size:13px}
+ 
+ 
+ 
 }
 @media screen and (max-width:355px){
  .dock{width:104%;margin-left:-2%;gap:4px}
  .unfold button{padding:0 3px;min-width:39px}
- .shortcuts a{font-size:10px}.moreOnWeb .more button{font-size:12px}
+ .shortcuts a{font-size:10px}
 }
 @media print{
- .chapters,.chapter,.chapterBody,.chapter.folded .chapterBody,.onlyPrintIndex{display:contents!important}
+ .chapters,.chapter,.chapterBody,.chapter.folded .chapterBody{display:contents!important}
  .chapterBody .page{margin-top:0}
  .chapter .heading .kicker{letter-spacing:.035em}
  .chapter .heading .kicker i{letter-spacing:0}
@@ -692,7 +775,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .studio .heading{margin-bottom:6.5mm}
  .studioFrame+.studioFrame{margin-top:7mm}
  .studioFrame figcaption{font-size:9.6pt}
- .studio .onlyPrintIndex .more{display:flex}
+ 
 }
 
 @media print{
@@ -991,8 +1074,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .wallLearn h3{font-size:12.5pt}
  .wallLearn p{margin-top:1.75mm;font-size:10.35pt;line-height:1.62}
  .wallLearn section+section{margin-top:4.5mm;padding-top:4.5mm}
- .wallPaper .more{font-size:9pt;padding:3.35mm 2.3mm;gap:1mm;bottom:22.5mm}
- .wallPaper .more button{font-size:8.9pt}
+ 
+ 
 }
 .tracking{--warm:#edc774}
 .tracking .rigHeading h2{margin:13px 0 12px}
@@ -1024,7 +1107,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  #pr03{max-width:clamp(788px,119svh,1248px)}
  #pr03 .tracking{margin-top:clamp(30px,3.2vw,48px)}
  #pr03 .rigHeading{margin-bottom:clamp(28px,3vw,44px)}
- #pr03 .moreOnWeb .more{margin-top:40px;border-top:1px solid var(--line)}
+ 
  #pr03 .rigNote{margin-top:auto}
  #pr03 .rigStrip{padding-bottom:24px}
  .tracking .rigHero .filmBox{width:100%}
@@ -1110,8 +1193,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .tracking .rigNote h3{margin:2mm 0 2.5mm;font-size:12pt}
  .tracking .rigNote .kicker{font-size:8.8pt}
  .tracking .rigNote p{font-size:10pt;line-height:1.64}
- .tracking .onlyPrintIndex .more{padding:3.35mm 3.15mm;bottom:22.5mm;gap:1mm;font-size:9pt}
- .tracking .onlyPrintIndex .more button{font-size:8.9pt}
+ 
+ 
 }
 /* Rig-Arm */
 .tracking .rigNote.rigScope{padding:clamp(21px,2.05vw,31px)}
@@ -1201,6 +1284,185 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .techStory h3 i{font-size:13.1pt}
  .techStory p{font-size:10pt;line-height:1.54;text-wrap:balance;white-space:pre-line}
 }
+/* Rig-Arm · face follow */
+.rigRelease,.repoSlug,.repoMeta,.rigProof,.rigEvidence,.specSrc,.rigSpecs summary{display:flex;align-items:center}
+.rigRelease{justify-content:space-between;gap:10px;background:#eaece6;border:1px solid #d7d9d1;color:#252927;border-radius:8px;padding:14px 18px;margin-top:20px;font:600 clamp(14px,1.4vw,18px)/1.4 var(--mono)}
+.repoSlug,.repoMeta{gap:12px}
+.repoSlug svg,.repoMeta svg{flex:none}
+.repoMeta b{font-family:var(--sans);font-weight:600;color:#f9e1b6;background:#282c2a;padding:4px 11px;border-radius:5px;font-size:.88em;white-space:nowrap}
+.repoMeta svg,.rigEvidence,.specSrc,.rigBase{color:var(--gold)}
+.rigBase{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.rigHero .rigPrivacy{display:block;margin-top:7px;font:400 1em/1.6 var(--sans);text-wrap:pretty}
+.rigHero figcaption b{font-weight:600;color:var(--ink)}
+.rigProof{justify-content:space-between;padding:20px 4px 0;margin-top:18px;gap:16px;border-top:1px solid var(--line)}
+.rigProof>div{display:grid;gap:5px;padding-left:3.2%;border-left:1px solid var(--line)}
+.rigProof i{color:var(--ink);font-size:clamp(21px,2.1vw,30px);line-height:1.08;font-weight:650;letter-spacing:-.035em}
+.rigProof span{font-size:clamp(13px,1.15vw,16px);color:var(--soft)}
+.rigEvidence,.specSrc{font-weight:600;gap:.35em;white-space:nowrap}
+.rigSpecs{margin-top:50px}
+.rigSpecs .sectionLine{margin-bottom:0}
+.rigSpecs details{border-bottom:1px solid var(--line)}
+.rigSpecs summary{cursor:pointer;gap:14px;min-height:64px;font-size:18px;list-style:none}
+.rigSpecs summary::-webkit-details-marker{display:none}
+.rigSpecs summary i,.specSrc{font-size:15px}
+.rigSpecs summary svg{margin-left:auto}
+.rigSpecs details[open] summary svg{transform:rotate(180deg)}
+.rigSpecs dl{background:#f0f0eb;padding:8px 26px;border-radius:8px}
+.rigSpecs dl>div{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:baseline;gap:16px;padding:16px 0}
+.rigSpecs dl>div+div{border-top:1px solid #d9dcd3}
+.rigSpecs dt{font-weight:600}
+.rigSpecs dd{overflow-wrap:anywhere;font-size:16px;color:#444a47}
+.rigSpecs .specSrc{width:max-content;padding:17px 0 21px;margin-left:26px}
+@media screen{
+ .rigRelease:hover{background:#e5e5d9;border-color:#ba9c76}
+ .rigBase:hover,.specSrc:hover,.rigEvidence:hover,.rigRelease:hover .repoSlug span{text-decoration:underline;text-underline-offset:4px}
+ .rigSpecs summary:hover{color:var(--gold)}
+ .rigSpecs summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+ #pr03 .rigNote.rigScope p{text-wrap:pretty}
+ .rigScope a{font-size:.98em}
+ .rigProof .rigEvidence{font-size:clamp(16px,1.4vw,20px)}
+ .tracking .rigHeading p{font-size:clamp(16px,1.3vw,18px)}
+ .rigHero figcaption b{font-size:1.04em}
+}
+@media screen and (max-width:1000px){
+ .rigRelease{padding:12px;gap:10px}
+ .repoSlug,.repoMeta{gap:8px}
+ .rigProof{gap:10px}
+ .rigProof>div{padding-left:2.1%}
+}
+@media screen and (max-width:760px){
+ .rigRelease{flex-direction:column;gap:9px;align-items:flex-start;padding:14px;margin-top:16px}
+ .repoMeta{width:100%}
+ .repoMeta svg{margin-left:auto}
+ .repoSlug{font-size:clamp(11.8px,3.53vw,16px);overflow-wrap:anywhere}
+ .repoSlug .repoName{display:block;font-size:1.15em}
+ .repoSlug svg{display:none}
+ .repoMeta b{font-size:13px}
+ .rigProof{display:grid;grid-template-columns:1fr 1fr;gap:18px 8px;padding:16px 0;margin-top:24px;align-items:stretch}
+ .rigProof>div,.rigEvidence{padding:0;justify-content:flex-start;border:0}
+ .rigProof>div{gap:4px}
+ .rigProof>div:nth-of-type(odd){border-left:1px solid var(--line);padding-left:13px}
+ .rigProof span{font-size:13px}
+ .rigSpecs{margin-top:20px}
+ .rigSpecs summary{font-size:16px;min-height:56px;gap:11px}
+ .rigSpecs summary svg{width:17px}
+ .rigSpecs dl{padding:0 15px}
+ .rigSpecs dl>div{grid-template-columns:1fr;gap:3px;padding:12px 0}
+ .rigSpecs dd,.rigSpecs dt{font-size:15px}
+ .rigSpecs .specSrc{margin-left:14px}
+ .tracking .rigHero figcaption{font-size:14px}
+ .tracking:not(.rigSystem) .rigHeading h2 b{display:block}
+ .rigSystem .rigHeading h2 span{display:inline;width:auto;height:auto;font-size:inherit}
+ .tracking.rigSystem .rigHeading h2{font-size:clamp(20px,5.45vw,32px)}
+}
+@media screen and (max-width:370px){
+ .tracking.rigSystem .rigHeading h2 span{display:block;height:3px;font-size:0}
+ .tracking.rigSystem .rigHeading h2{font-size:clamp(21px,6.8vw,25px)}
+ .tracking .rigScope .rigBase{font-size:13px}
+ .rigProof span{font-size:12px}
+ .rigProof i{font-size:19px}
+ .rigProof>div:nth-of-type(odd){padding-left:9px}
+ .rigSpecs summary{font-size:15px;gap:7px}
+}
+@media print{
+ .rigRelease{margin-top:4mm;padding:2.2mm 3.7mm;gap:2mm;font-size:9.8pt;background:#f4f4ef;border-color:#deded6;border-radius:1.7mm}
+ .repoSlug,.repoMeta{gap:2.5mm}
+ .repoMeta b{font-size:8.8pt;padding:.7mm 2.3mm;border-radius:1mm}
+ .repoSlug svg,.repoMeta svg{width:4.2mm;height:4.2mm}
+ .tracking .rigHeading{margin-bottom:5mm}
+ .tracking .rigHeading p{font-size:10.3pt}
+ /* At 96 CSS pixels per inch, 351 × 624 and 144 × 256 keep an exact 9:16 in Chrome. */
+ .tracking .rigLayout{grid-template-columns:351px 80mm;column-gap:0;justify-content:space-between}
+ .tracking .rigPoster{width:351px}
+ .tracking .rigStrip{grid-template-columns:144px 144px;column-gap:0;justify-content:space-between}
+ .tracking .rigMoment img{width:144px}
+ .tracking .rigHero figcaption{margin-top:2.6mm;font-size:9.45pt;line-height:1.5}
+ .rigHero .rigPrivacy{margin-top:.9mm;line-height:1.5}
+ .tracking .rigScope p{line-height:1.49;font-size:9.5pt;white-space:normal}
+ .rigBase{font-size:9.25pt}
+ .tracking .rigNote.rigScope{padding:3.8mm 4.3mm}
+ .tracking .rigScope p+p{margin-top:1.8mm;padding-top:1.8mm}
+ .tracking .rigScope p{line-height:1.46;text-wrap:wrap;white-space:pre-line}
+ .tracking .rigScope h3{margin-bottom:2.1mm}
+ .rigSystem .rigHeading{margin-bottom:4.6mm}
+ .rigHighlights{margin-top:5mm}
+ .rigHighlights .sectionLine{margin-bottom:3.1mm}
+ .rigCards{gap:3mm}
+ .rigCards .techStory{padding:3.5mm 4mm}
+ .rigCards .techStory h3{font-size:11.6pt;margin-bottom:1.6mm}
+ .rigCards .techStory p{font-size:9.65pt;line-height:1.51;text-wrap:wrap;white-space:pre-line}
+ .rigProof{gap:2.7mm;margin-top:4.7mm;padding:3.8mm 1.2mm 0}
+ .rigProof>div{gap:1.1mm;padding-left:5.2mm}
+ .rigProof i{font-size:13.6pt}
+ .rigProof span{font-size:8.7pt}
+ .rigProof a{font-size:10.2pt}
+ .rigProof a svg{width:4mm;height:4mm}
+}
+.rigIntro,.rigIntro strong,.rigLead,.rigBase{display:flex;align-items:center}
+.rigIntro strong{flex-shrink:0;font-weight:650;gap:.85em;color:var(--gold);white-space:nowrap}
+.rigIntro strong span{color:var(--ink)}
+.rigIntro>span{border-left:1px solid #b5ae9e;padding-left:1.16em;margin-left:1.16em;line-height:1.35}
+.rigLead{flex-wrap:wrap;gap:.35em 0}
+.rigLead span{white-space:nowrap}
+.rigLead span+span:before{content:"·";color:var(--gold);padding:0 .76em;font-weight:700}
+.rigScope .rigBase{display:inline-flex;gap:.4em;line-height:1.3}
+.rigBase svg{width:.98em;height:.98em}
+#pr03 .rigProof i{font-family:var(--mono),var(--sans)}
+@media screen{
+ #pr03 .rigNote.rigScope p,.tracking .rigHero .rigPrivacy{text-wrap:balance}
+ .rigCards .techStory h3 i{font-size:.9em}
+ .rigCards .techStory h3{letter-spacing:-.018em}
+ .rigCards .techStory p{max-width:33em;text-wrap:balance}
+ .rigSystem .rigProof{margin-top:24px;padding-top:26px}
+}
+@media screen and (max-width:850px){
+ .rigIntro{display:block}
+ .rigIntro>span{display:block;padding:0;margin:7px 0 0;border:0;line-height:1.7}
+}
+@media screen and (max-width:700px){
+ .rigLead span:first-child{width:100%}
+ .rigLead span:nth-child(2):before{display:none}
+ .rigLead span+span:before{padding:0 .58em}
+ #pr03 .rigLead,.tracking .rigHeading .rigIntro{font-size:clamp(14px,3.9vw,16px)}
+ .tracking .rigHeading .rigIntro strong{gap:.66em}
+ .tracking .rigHeading .rigIntro>span{font-size:1em}
+ .rigSystem .rigProof{padding-top:16px}
+ #pr03 .rigHeading h2{letter-spacing:-.036em}
+}
+@media screen and (max-width:362px){
+ #pr03 .rigIntro strong{font-size:13.5px}
+ .rigLead span+span:before{padding:0 .43em}
+ #pr03 .rigSystem .rigHeading h2{font-size:21px}
+}
+@media print{
+ .rigIntro>span{padding-left:.96em;margin-left:.96em}
+ .rigIntro strong{gap:.76em}
+ .rigLead span+span:before{padding:0 .68em}
+ .tracking .rigNote.rigScope{padding:4mm 4.3mm}
+ .tracking .rigScope h3{margin:0 0 2.7mm}
+ .tracking .rigScope p{font-size:9.6pt;line-height:1.6;white-space:pre-line;text-wrap:wrap}
+ .tracking .rigScope p+p{padding-top:2.8mm;margin-top:2.8mm}
+ .rigHero .rigPrivacy{white-space:pre-line}
+ .tracking .rigHero figcaption{font-size:9.65pt}
+ .rigHighlights{margin-top:7.3mm}
+ .rigCards{gap:4mm 3.2mm}
+ .rigCards .techStory{padding:5.65mm 4.4mm}
+ .rigCards .techStory h3{gap:2.4mm;font-size:11.4pt;letter-spacing:-.02em;margin-bottom:2.35mm}
+ .rigCards .techStory h3 i{font-size:10.7pt}
+ .rigCards .techStory p{font-size:10.1pt;line-height:1.64;text-wrap:wrap;white-space:pre-line}
+ .rigProof{padding:5.8mm 0 0;margin-top:7.4mm}
+ .rigProof>div{padding-left:4.1mm}
+ .rigProof span{font-size:8.85pt}
+ .rigProof i{font-size:14.4pt}
+ .rigProof a{font-size:9.6pt}
+}
+@media screen and (min-width:355px) and (max-width:530px),screen and (min-width:761px) and (max-width:1210px){
+ #pr03 .rigNote.rigScope p,.tracking .rigHero .rigPrivacy{white-space:pre-line;text-wrap:wrap}
+}
+@media screen and (min-width:372px) and (max-width:530px),screen and (min-width:827px) and (max-width:1140px){
+ #pr03 .rigCards .techStory p{text-wrap:wrap;white-space:pre-line}
+}
+@media screen and (max-width:354px){#pr03 .rigNote.rigScope p{font-size:14px}}
 </style>
 <script>
 function systemMap(narrow=false){
@@ -1222,8 +1484,8 @@ const IMAGES={"rigLeft":"data:image/jpeg;base64,/9j/2wBDAAUFBQUFBQUGBgUICAcICAsK
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeImg=x=>/^data:image\/(png|jpeg|webp|avif);base64,[a-z0-9+/=]+$/i.test(x||"");
-const p=PORTFOLIO_PROJECTS[0], extra=PORTFOLIO_PROJECTS.slice(1);
-const ready=x=>x.ready && !!(x.intro||x.result||x.highlights?.length);
+const p=PORTFOLIO_PROJECTS[0];
+const projects=PORTFOLIO_PROJECTS.filter((x,i)=>i<3 || (x.ready && x.title && (x.intro || x.result || x.highlights?.length)));
 const num=n=>String(n).padStart(2,"0");
 const contact=[PROFILE.email, PROFILE.github, PROFILE.phone].filter(Boolean).map(esc).join("　/　")||"联系方式见随附简历";
 const brand=esc(PROFILE.name||"个人作品集");
@@ -1234,9 +1496,8 @@ const left=icon('<path d="M15 5l-7 7 7 7"/>'),right=icon('<path d="M9 5l7 7-7 7"
 const printIcon=icon('<path d="M6 8V3h12v5M5 17H2V8h20v9h-3"/><path d="M6 14h12v7H6zM18 11h1"/>',18);
 const photo=(key,cls="")=>`<button class="photo ${cls}" type="button" data-pic="${key}" aria-label="放大查看 · ${esc(CAPTIONS[key])}"><img src="${IMAGES[key]}" alt="${esc(CAPTIONS[key])}"><span class="lens">${expand}</span></button>`;
 const head=(n,en,title,lead)=>`<div class="heading"><span class="kicker"><i>${n}</i>${en}</span><h2>${title}</h2><p>${lead}</p></div>`;
-const indexbar=(items=extra)=>`<div class="more"><b>更多机器人与硬件项目矩阵</b>${items.map(x=>`<button data-id="${esc(x.id)}"><i>${esc(x.id)}</i> ${esc(x.title)}</button>`).join("")}</div>`;
 const topbar=`<header class="wrap"><div class="identity">${mark}<div><h1>${brand}</h1><div class="intent">${esc(PROFILE.intent)}</div></div></div><div class="tools"><div class="contact ${PROFILE.email||PROFILE.github||PROFILE.phone?"personal":""}">${contact}</div><button id="print">${printIcon}<span>打印 / 导出 PDF</span></button></div></header>
-<nav class="matrix wrap" aria-label="机器人与硬件项目矩阵">${PORTFOLIO_PROJECTS.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="false" aria-controls="pr${esc(x.id)}"><i>${esc(x.id)}</i>${esc(x.title)}</button>`).join("")}</nav>`;
+<nav class="matrix wrap" aria-label="作品集项目导航">${projects.map(x=>`<button data-id="${esc(x.id)}" aria-pressed="false" aria-controls="pr${esc(x.id)}"><i>${esc(x.id)}</i>${esc(x.title)}</button>`).join("")}</nav>`;
 const runhead=(id,t)=>`<div class="run printOnly"><span>${mark} ${PROFILE.name?brand+"　 /　":""}AI 硬件与全栈作品集</span><span>PROJECT ${esc(id)} 　 ${esc(t)}</span></div>`;
 const page=(cls,content,id="01",name="噔噔 · DengDeng")=>`<section class="page ${cls}">${runhead(id,name)}${content}<div class="folio printOnly"><span>${esc(PROFILE.intent)}</span><span></span></div></section>`;
 const arrow=icon('<path d="m5 9 7 7 7-7"/>',19);
@@ -1338,7 +1599,7 @@ function feature(){
  ${head(label(4,"　·　续"),"WEB CONSOLE","陪伴工坊与 MCP 扩展","")}
  <div class="studioFrames">${item(4,"studioFrame")}${item(5,"studioFrame")}</div>
 `);
- return `<article id="pr01" class="project wrap">${dock()}${cover}<div class="chapters" id="chapters">${[design,hardware,experience,live,dashboard+studio].map((content,i)=>panel(i,content)).join("")}</div><div class="screen moreOnWeb">${indexbar()}</div></article>`;
+ return `<article id="pr01" class="project wrap">${dock()}${cover}<div class="chapters" id="chapters">${[design,hardware,experience,live,dashboard+studio].map((content,i)=>panel(i,content)).join("")}</div></article>`;
 }
 function wallProject(x){
  const pic=(key,alt)=>`<img src="${IMAGES[key]}" alt="${esc(alt)}">`;
@@ -1387,77 +1648,105 @@ function wallProject(x){
     <h2>让眼睛和双臂动起来</h2>
     ${joints(true)}</div>`,x.id,label);
  return `<article id="pr02" class="project wrap">
-  <div class="wallWeb screen">${dock(x)}${desktop}<div class="chapters" id="wall-chapters">${panels}</div>
-  <div class="moreOnWeb">${indexbar(extra.slice(1))}</div></div>
+  <div class="wallWeb screen">${dock(x)}${desktop}<div class="chapters" id="wall-chapters">${panels}</div></div>
   <div class="wallPrint">${front}${detail}</div></article>`;
 }
 function rigMap(small=false){
- const W=small?560:1120,H=small?1030:556;
- const ink="#202324",gray="#48504f",gold="#805a2a",metal="#272b2b",line="#946b37";
- const txt=(x,y,t,size=20,strong=false,c=ink,anchor="middle",mono=false)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}" font-family="${mono?'Consolas,Arial,Microsoft YaHei,sans-serif':'Arial,Microsoft YaHei,PingFang SC,Noto Sans SC,sans-serif'}" font-weight="${strong?700:400}" font-size="${size}">${esc(t)}</text>`;
- const rect=(x,y,w,h,dark=false)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${dark?metal:'#fff'}" stroke="${dark?metal:'#cbcec6'}" stroke-width="1.4"/>`;
- const path=(d,arrow=true)=>`<path d="${d}" stroke="${arrow?line:'#c9cbc4'}" stroke-width="${arrow?2.2:1.2}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
- const arrow=(x1,x2,y,back=false)=>path(`M${x1} ${y}H${x2}m-7 -6l7 6 -7 6${back?'M'+(x1+7)+' '+(y-6)+'l-7 6 7 6':''}`);
- const down=(x,from,to)=>path(`M${x} ${from}V${to}m-6 -7l6 7 6 -7`);
- const node=(x,y,w,h,rows,dark=false)=>{
-   const step=small?31:rows.length===3?26:29;
-   return rect(x,y,w,h,dark)+rows.map((t,j)=>txt(x+w/2,y+h/2+(j-(rows.length-1)/2)*step+(j?6:7),t,small?(j?19.8:22.4):(j?17.9:21.4),!j,dark?(j?"#f1f2ef":"#f6e2be"):(j?gray:ink))).join("");
+ const W=small?560:1120,H=small?1146:492;
+ const ink="#202524",gray="#464e4b",gold="#8a5b20",edge="#a37037",line="#c8cbc3",white="#fff";
+ const txt=(x,y,t,size=22,bold=false,c=ink,anchor="middle",mono=false)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}" font-family="${mono?'Consolas,Arial,Microsoft YaHei,sans-serif':'Arial,Microsoft YaHei,PingFang SC,Noto Sans SC,sans-serif'}" font-weight="${bold?700:400}" font-size="${size}">${esc(t)}</text>`;
+ const path=(d,stroke=edge,w=2.2,fill="none")=>`<path d="${d}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="${fill}"/>`;
+ const rect=(x,y,w,h,fill,stroke=fill,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+ const circ=(x,y,r,fill,stroke="none",w=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+ const g=(x,y,body)=>`<g transform="translate(${x} ${y})">${body}</g>`;
+ const draw=[],put=(...args)=>draw.push(...args);
+ const fan=(x,y,pitch)=>{
+   const r=133,angle=pitch?28:35,axis=pitch?0:-90;
+   const pt=(a,rad)=>[Math.cos((axis+a)*Math.PI/180)*rad,Math.sin((axis+a)*Math.PI/180)*rad].map(t=>+t.toFixed(2)).join(" ");
+   const arc=`M0 0L${pt(-angle,r)}A${r} ${r} 0 0 1 ${pt(angle,r)}Z`;
+   let s=path(arc,edge,2.8,"#efdfc4")+path(`M0 0L${pt(0,r)}`,"#b48851",1.4);
+   for(let n=-angle;n<=angle;n+=7){
+     const major=n===0||Math.abs(n)===angle;
+     s+=path(`M${pt(n,r+5)}L${pt(n,r+(major?15:10))}`,major?gold:"#b19570",major?2.6:1.7);
+   }
+   s+=circ(0,0,10,ink)+circ(0,0,4,white);
+   return g(x,y,s);
  };
- const title=(y,i,t,side)=>txt(3,y,i,small?22:20,true,gold,'start',true)+txt(small?42:39,y,t,small?23.5:22,true,ink,'start')+txt(W-4,y,side,small?19:18.5,false,gold,'end');
- const mode=(y,pc)=>rect(4,y,small?552:470,small?56:45)+txt(20,y+(small?36:29),pc?"PC 端 · YuNet":"板端 · esp-dl",small?21:19.4,true,ink,"start")+txt(small?535:456,y+(small?36:29),pc?"AES-GCM 认证加密灰度流":"ESP32-S3 本机检测",small?20:18,false,gray,"end");
- const control=[["曝光对齐","五轴独立插值","卡尔曼状态估计"],["临界阻尼规划","速度、加速度、Jerk 限幅","ωₙ = 7.0 rad/s"],["五轴 CLIK 求解","解析雅可比 · 加权 DLS","热启动典型 <1 ms"],["安全护栏与执行","包络 · 软限位 · 堵转","误差校验 · 头部 IMU"]];
- const agent=["小智语音 Agent","Docker Compose","Web 与移动管理台"];
- const tools=["端侧 McpServer","语音追踪 · 标定","示教录制与回放"];
- const observe=["50 Hz 行为仲裁","离线调度回放","只读诊断探针"];
- const draw=[];
- draw.push(title(26,"01","视觉与隐私",small?"双模检测":"双模检测   /   板端或 PC 辅助"));
- if(!small){
-   draw.push(mode(44,false),mode(101,true),path('M481 66.5H503V123.5H481'),arrow(503,531,95),
-     node(538,52,251,86,["多目标筛选","连续性滤波防抢焦"],true),arrow(796,837,95),
-     node(844,52,272,86,["人脸坐标","人脸影像不落盘"]));
-   draw.push(title(184,"02","运动控制",""),txt(271,184,"50 Hz  /  20 ms",19.5,true,gold,"start",true),
-     path('M980 143V198H126V213m-6 -7l6 7 6 -7'));
-   control.forEach((row,i)=>{
-     const x=4+i*289;
-     draw.push(node(x,220,245,98,row,i===2));
-     if(i<3)draw.push(arrow(x+251,x+283,269));
-   });
-   draw.push(path('M994 324V348H723M397 348H126V324m-6 7l6 -7 6 7'),txt(560,355,"关节回读  ·  下一周期修正",19.5,false,gold));
-   draw.push(title(398,"03","语音与控制权调度","工具调用   /   行为回放与诊断"),
-     node(4,416,328,97,agent),arrow(341,385,465,true),node(394,416,330,97,tools,true),
-     path("M754 420V509",false),node(785,416,331,97,observe),
-     txt(6,546,"仲裁优先级",19,true,gold,"start"),txt(561,546,"急停   ＞   保护   ＞   标定 / 示教 / 遥控   ＞   语音   ＞   自主互动",19.5));
- }else{
-   draw.push(mode(45,false),mode(110,true),down(129,171,192),
-     node(4,198,250,84,["多目标筛选","连续性滤波防抢焦"],true),arrow(261,299,240),
-     node(306,198,250,84,["人脸坐标","人脸影像不落盘"]));
-   draw.push(title(325,"02","运动控制",""),txt(179,325,"50 Hz / 20 ms",20,true,gold,"start",true),path("M431 288V336H130V345m-5 -6l5 6 5 -6"),
-     node(4,350,252,113,control[0]),arrow(262,298,406),node(304,350,252,113,control[1]),
-     down(430,470,497),node(304,504,252,113,control[2],true),path("M298 560H262m7 -6l-7 6 7 6"),
-     node(4,504,252,113,control[3]),path("M130 498V470m-6 7l6 -7 6 7"),txt(184,490,"回读",18,true,gold));
-   draw.push(title(665,"03","语音与控制权调度","MCP"),
-     node(4,688,252,115,agent),arrow(262,298,745,true),node(304,688,252,115,tools,true),
-     node(4,822,552,87,["50 Hz 行为仲裁","离线调度回放   /   只读诊断探针"]),
-     txt(280,946,"仲裁优先级",21,true,gold),txt(280,981,"急停   ＞   保护   ＞   标定 / 示教 / 遥控",21),
-     txt(280,1014,"＞   语音   ＞   自主互动",21));
- }
- return `<svg class="rigFlow${small?" slim":""}" role="img" aria-label="板端或电脑检测人脸，目标坐标进入运动控制。关节回读校正下一周期。语音工具调用与离线仲裁验证分列。" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${draw.join("")}</svg>`;
+ const iconBody=[
+  rect(-15,-15,30,30,"none",gold,4)+path("M-8 -21v6 M0 -21v6 M8 -21v6 M-8 15v6 M0 15v6 M8 15v6 M-21 -8h6 M-21 0h6 M-21 8h6 M15 -8h6 M15 0h6 M15 8h6",gold,2.3)+rect(-7,-7,14,14,"none",gold,2),
+  path("M-21 1H-12L-6 -15L2 15L8 -6L12 1H21M-15 -12A19 19 0 0 1 17 -9M15 12A19 19 0 0 1 -17 9",gold,2.5),
+  path("M-21 19H6M-15 19V12H0V19M-11 11L-17 -4M-6 10L-11 -5M-11 -11L4 -18M-8 -5L6 -12M12 -12L17 -4M9 3L12 -4L19 -5L23 1",gold,2.5)+circ(-14,-7,5,"#f1f1ec",gold,2.6)+circ(8,-16,4,"#f1f1ec",gold,2.6)
+ ];
+ const rows=[["纯端侧部署","跟随无需电脑"],["50 Hz 实时闭环","每秒规划 50 次轨迹"],["五轴协同运动","肩、肘、腕联动"]];
+ const nodes=[["端侧深度学习视觉","ESP-DL 人脸检测"],["卡尔曼状态估计","曝光时刻对齐"],["五轴协同运动控制","50 Hz 平滑轨迹"],["安全状态机","IMU · 堵转 · 急停"]];
+ const labels=(center,t,v)=>{
+  put(txt(center-13,235,t,23,true,ink,"end"),txt(center+2,237,v,35,true,gold,"start",true));
+ };
+ put(txt(278,27,"广角立体跟随视野",small?28:24,true,ink),fan(137,185,false),fan(345,123,true));
+ labels(146,"水平","±35°");labels(425,"俯仰","±28°");
+ if(!small)put(path("M562 6V240",line,1.6));
+ const xx=small?8:606, yy=small?300:43;
+ rows.forEach(([k,v],i)=>{
+   const y=yy+i*81;
+   if(i)put(path(`M${xx} ${y-40}H${W-8}`,line,1.5));
+   put(g(xx+28,y,iconBody[i]),txt(xx+78,y+9,k,small?26:24,true,ink,"start"),txt(W-12,y+8,v,small?24:22,false,gray,"end"));
+ });
+ put(path(`M4 ${small?522:266}H${W-4}`,line,1.6));
+ nodes.forEach(([a,b],i)=>{
+   const x=small?6:4+290*i,y=small?547+i*117:293,w=small?548:242,h=small?84:100,dark=i===2;
+   put(rect(x,y,w,h,dark?"#272d2b":white,dark?"#272d2b":"#c9ccc4"));
+   if(small){
+    put(txt(x+22,y+52,a,26,true,dark?"#ffe5ba":ink,"start"),txt(x+w-22,y+51,b,23,false,dark?white:gray,"end"));
+    if(i<3)put(path(`M280 ${y+h+6}v20m-7 -7 7 7 7 -7`,gold,2.6));
+   }else{
+    put(txt(x+w/2,y+41,a,23,true,dark?"#ffe5ba":ink),txt(x+w/2,y+76,b,21,false,dark?white:gray));
+    if(i<3)put(path(`M${x+w+8} ${y+50}h32m-9 -7 9 7 -9 7`,gold,2.4));
+   }
+ });
+ const y=small?1007:417;
+ put(rect(4,y,W-8,small?134:71,"#e9e4d8","#ddd7c9"));
+ const mic=path("M-13 -2V1A13 13 0 0 0 13 1V-2M0 14V21M-6 21H6M-6 -12A6 6 0 0 1 6 -12V1A6 6 0 0 1 -6 1Z",gold,2.7);
+ if(small)put(g(100,y+44,mic),txt(309,y+53,"语音 Agent · MCP 工具编排",26,true,gold),txt(280,y+106,"启动跟随　 /　 查询状态　 /　 停止回位",23,false,ink));
+ else put(g(43,y+35,mic),txt(82,y+44,"语音 Agent · MCP 工具编排",23,true,gold,"start"),txt(W-33,y+44,"启动跟随　 /　 查询状态　 /　 停止回位",22,false,ink,"end"));
+ return `<svg class="rigFlow${small?" slim":""}" role="img" aria-label="广角立体跟随视野，水平正负 35 度，俯仰正负 28 度。ESP-DL 端侧视觉、卡尔曼状态估计、50 Hz 五轴协同控制与安全保护。语音 Agent 通过 MCP 启动跟随、查询状态或停止回位。" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${draw.join("")}</svg>`;
+}
+function rigOutbound(url,body,cls,label){
+ return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}">${body}</a>`;
+}
+const northEast=icon('<path d="M5 19 19 5M6 5h13v13"/>',17);
+function rigRelease(x){
+ const r=x.repo;
+ const git=icon('<path d="M4 4h13a2 2 0 0 1 2 2v14H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1ZM3 17a3 3 0 0 1 3-3h13M8 7v3M7 18h8"/>',20);
+ const slug=r.url,cut=slug.lastIndexOf("/")+1;
+ return rigOutbound(r.url,`<span class="repoSlug">${git}<span>${esc(slug.slice(0,cut))}<span class="repoName">${esc(slug.slice(cut))}</span></span></span><span class="repoMeta"><b>${esc(r.license)} 开源</b>${northEast}</span>`,"rigRelease","打开 Rig-Arm 人脸跟随开源仓库 · GitHub");
+}
+function rigDetails(x){
+ const {repo:r,control:c}=x;
+ return `<div class="screen rigSpecs">
+ <div class="sectionLine"><b>工程细节与验证</b><i>TECH NOTES</i></div>
+ ${c.notes.map((n,k)=>`<details><summary><i>${num(k+1)}</i><b>${esc(n.title)}</b>${arrow}</summary>
+ <dl>${n.rows.map(([h,p])=>`<div><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join("")}</dl>
+ ${rigOutbound(r.url+"/blob/"+r.revision+"/"+n.path,"查看"+(n.path.endsWith(".md")?"复验记录":"对应源码")+northEast,"specSrc","打开 GitHub · "+n.title)}</details>`).join("")}</div>`;
 }
 function rigArchitecture(x){
- const c=x.control;
- const cards=c.cards.map(({metric,title,body})=>`<section class="techStory"><h3><i>${esc(metric)}</i>${esc(title)}</h3><p>${esc(body)}</p></section>`).join("");
+ const {control:c,repo:r}=x;
+ const cards=c.cards.map(({title,body},i)=>`<section class="techStory"><h3><i>${num(i+1)}</i>${esc(title)}</h3><p>${esc(body)}</p></section>`).join("");
  const content=`<div class="rigHeading">
-   <div class="kicker"><i><span class="screen">PROJECT 03　</span>端边云控制闭环</i>CONTROL ARCHITECTURE</div>
+   <div class="kicker"><i><span class="screen">PROJECT 03　</span>五轴控制</i>CONTROL ARCHITECTURE</div>
    <h2>${esc(x.title)}<span aria-hidden="true"> · </span>${esc(c.title)}</h2>
-   <p>${esc(c.lead)}</p>
+   <p class="rigLead">${c.lead.split(' · ').map(t=>`<span>${esc(t)}</span>`).join("")}</p>
  </div>
  <div class="rigBoard">
-  <button class="mapButton rigVector" type="button" data-pic="rigMap" aria-label="放大查看五轴控制链路图">${rigMap()}${rigMap(true)}</button>
+  <button class="mapButton rigVector" type="button" data-pic="rigMap" aria-label="放大查看立体跟随范围与五轴控制链路">${rigMap()}${rigMap(true)}</button>
  </div>
  <div class="rigHighlights">
-   <div class="sectionLine"><b>关键技术与工程验证</b><i>ENGINEERING</i></div>
-   <div class="rigCards">${cards}</div>
- </div>`;
+  <div class="sectionLine"><b>核心工程能力</b><i>ENGINEERING</i></div>
+  <div class="rigCards">${cards}</div>
+ </div>
+ <div class="rigProof">
+  ${rigOutbound(r.url,"仓库离线仿真"+northEast,"rigEvidence","打开 Rig-Arm 开源仓库，查看离线仿真说明")}
+  ${c.proof.map(([n,t])=>`<div><i>${esc(n)}</i><span>${esc(t)}</span></div>`).join("")}
+ </div>${rigDetails(x)}`;
  return page("tracking rigSystem",content,x.id,x.title);
 }
 function trackingProject(x){
@@ -1472,9 +1761,10 @@ function trackingProject(x){
     </figcaption></figure>`;
  }).join("");
  const content=`<div class="rigHeading">
-  <div class="kicker"><i><span class="screen">PROJECT 03　</span>实机联调</i>${esc(x.en)}</div>
+  <div class="kicker"><i><span class="screen">PROJECT 03　</span>实机与开源</i>${esc(x.en)}</div>
   <h2>${esc(x.title)}<span aria-hidden="true"> · </span>${esc(x.subtitle).replace("人脸追踪与语音交互","<b>人脸追踪与语音交互</b>")}</h2>
-  <p>${esc(x.intro)}</p>
+  <p class="rigIntro"><strong>${esc(x.range)}<span>${esc(x.effect)}</span></strong><span>${esc(x.intro)}</span></p>
+  ${rigRelease(x)}
  </div>
  <div class="rigLayout">
   <figure class="rigHero">
@@ -1484,20 +1774,21 @@ function trackingProject(x){
      <button type="button" class="playClip" aria-label="播放实机演示 · Rig-Arm"><img alt="" src="${cover}"><span>${play}播放演示</span></button>
    </div>
    <img class="rigPoster printOnly" alt="${desc}" src="${cover}">
-   <figcaption>${esc(x.structure)}</figcaption>
+   <figcaption><b>${esc(x.structure)}</b><span class="rigPrivacy">${esc(x.privacy)}</span></figcaption>
   </figure>
   <div class="rigDetails">
    <div class="sectionLine"><b>四向追踪分镜</b><i class="screen rigHelp">点击时间回看</i><i class="printOnly">MOTION SEQUENCE</i></div>
    <div class="rigStrip">${strip}</div>
    <section class="rigNote rigScope">
     <h3>${esc(x.role)}</h3>
-    <p><b>开源基础</b>${esc(x.foundation)}</p>
-    <p><b>核心自研</b>${esc(x.description)}</p>
+    <p><b>陆吾智能</b>${rigOutbound(x.repo.upstream,esc(x.repo.base)+northEast,"rigBase","查看陆吾智能开源底座")}<br>${esc(x.foundation)}</p>
+    <p><b>自主实现</b>${esc(x.description)}</p>
+    <p><b>语音交互</b>${esc(x.response)}</p>
     <button class="screen rigControlLink" type="button" data-control-jump>查看控制链路${icon('<path d="M12 3v17m-7-7 7 7 7-7"/>',16)}</button>
    </section>
   </div>
  </div>`;
- return `<article id="pr03" class="project wrap">${page("tracking",content,x.id,x.title)}${rigArchitecture(x)}<div class="screen moreOnWeb">${indexbar(extra.slice(2))}</div></article>`;
+ return `<article id="pr03" class="project wrap">${page("tracking",content,x.id,x.title)}${rigArchitecture(x)}</article>`;
 }
 function reviewCue(button){
  const v=$("#pr03 video");if(!v)return;
@@ -1512,28 +1803,22 @@ function keepDemoInView(v){
 }
 function secondary(x){
  const id=esc(x.id),name=esc(x.title),subtitle=esc(x.en),k="project"+id;
- let body="";
- if(ready(x)){
-   if(safeImg(x.image)){IMAGES[k]=x.image;CAPTIONS[k]=x.caption||x.title}
-   body=page("compact",`<div class="kicker">PROJECT ${id}${subtitle?"　/　"+subtitle:""}</div><h2>${name}</h2>${x.openingLine ? "<p class='character'>" + esc(x.openingLine) + "</p>" : ""}<h3>${esc(x.role)}</h3>
+ if(safeImg(x.image)){IMAGES[k]=x.image;CAPTIONS[k]=x.caption||x.title}
+ const body=page("compact",`<div class="kicker">PROJECT ${id}${subtitle?"　/　"+subtitle:""}</div><h2>${name}</h2>${x.openingLine ? "<p class='character'>" + esc(x.openingLine) + "</p>" : ""}<h3>${esc(x.role)}</h3>
     <p>${esc(x.intro)}</p><div class="tags">${(x.tags||[]).map(esc).join("　 /　 ")}</div>
     ${IMAGES[k]?`<figure>${photo(k)}<figcaption>${esc(x.caption)}</figcaption></figure>`:""}
     <ul>${(x.highlights||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p><b>${esc(x.result)}</b></p>`,id,name)
- }else{
-   body=`<div class="pending screen"><div><div class="kicker">PROJECT ${id}　 /　 项目预告</div><h2>${name}</h2><h3>${subtitle}</h3><p>项目资料整理中</p><button data-id="01">${left} 查看噔噔完整案例</button></div><div aria-hidden="true">${id}</div></div>`;
- }
  return `<article class="project wrap" id="pr${id}">${body}</article>`;
 }
 const wall=PORTFOLIO_PROJECTS[1];
 wall.photos.forEach(([k,t])=>{CAPTIONS[k]=wall.title+" · "+t});
 const rig=PORTFOLIO_PROJECTS[2];
-CAPTIONS.rigMap="Rig-Arm · 端边云控制闭环";
+CAPTIONS.rigMap="Rig-Arm · 广角立体跟随与五轴控制";
 CAPTIONS[rig.clip.poster]=rig.title+" · 实机随动";
 rig.frames.forEach(f=>{CAPTIONS[f.key]=rig.title+" · "+f.title+" · "+f.at.toFixed(1)+" s"});
-$("#app").innerHTML=topbar+feature()+wallProject(wall)+trackingProject(rig)+extra.slice(2).map(secondary).join("")+`<footer class="wrap screen"><span>${mark} AI 硬件与全栈作品集</span><a href="#app">回到顶部 ↑</a></footer>`;
-const pages=all(".page"),tailPage=pages.at(-1),coming=extra.slice(2).filter(x=>!ready(x));
-tailPage.classList.add("lastPage");
-if(coming.length)tailPage.querySelector(".folio").insertAdjacentHTML("beforebegin",'<div class="onlyPrintIndex">'+indexbar(coming)+'</div>');
+$("#app").innerHTML=topbar+feature()+wallProject(wall)+trackingProject(rig)+projects.slice(3).map(secondary).join("")+`<footer class="wrap screen"><span>${mark} AI 硬件与全栈作品集</span><a href="#app">回到顶部 ↑</a></footer>`;
+const pages=all(".page");
+pages.at(-1).classList.add("lastPage");
 pages.forEach((el,i)=>el.querySelector(".folio span:last-child").textContent=num(i+1)+"　/　"+num(pages.length));
 
 const modal=$("#lightbox"), stage=$("#stage"), pane=$("#pane");
@@ -1717,7 +2002,7 @@ mediaEvents();
 function route(){
  const key=location.hash.slice(1);
  if(key==="app"&&$(".project.active")){choose($(".project.active").id.slice(2));return}
- const project=PORTFOLIO_PROJECTS.find(x=>"pr"+x.id===key);
+ const project=projects.find(x=>"pr"+x.id===key);
  const id=project?.id||(key.startsWith("wall-")?"02":"01");
  choose(id,false);
  const menu=menus[id];
