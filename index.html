@@ -118,6 +118,12 @@ const PORTFOLIO_PROJECTS = [
   },
   {
     id: "03", layout: "tracking", title: "Rig-Arm", en: "FACE TRACKING", ready: true,
+    category: "端侧视觉与五轴机械臂",
+    modules: [
+      {short:"实机演示", title:"实机演示", summary:"点选分镜时间，回看左右偏转和低头、抬头动作。"},
+      {short:"视觉控制", title:"视觉与五轴控制", summary:"设备识别人脸，每秒规划 50 次五轴运动轨迹。"},
+      {short:"仿真验证", title:"仿真与工程细节", summary:"用离线仿真核对运动范围、视线误差与机械净空。"}
+    ],
     "subtitle": "五轴桌面机械臂人脸追踪与语音交互",
     "intro": "说声「看着我」，机械臂的视线就跟着你移动。",
     "range": "水平 ±35° · 俯仰 ±28°",
@@ -914,8 +920,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .experience .secondFeature{margin-top:6mm}
 }
 .wallPrint{display:none}
-#wall-fold svg{transform:rotate(180deg)}
-#pr02{--warm:#edc774}
+#wall-fold svg,#rig-fold svg{transform:rotate(180deg)}
+#pr02,#pr03{--warm:#edc774}
 .wallName,.wallRow,.wallTag,.wallLearn section>div,.watch,.wallRole{display:flex;align-items:center}
 .wallName{align-items:baseline;gap:.95em}
 .wallName span{font:400 clamp(26px,2.3vw,36px) Georgia,serif;color:var(--warm);letter-spacing:-.04em}
@@ -998,7 +1004,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .wallTag i{font-size:12px}
  .wallLearn p{margin-top:6px}
  .wallLearn section>div{gap:9px}
- .wallWeb .shortcuts{justify-content:space-around}
+ .wallWeb .shortcuts,.rigWeb .shortcuts{justify-content:space-around}
 }
 @media screen and (max-width:660px){
  .wallHero,.wallJoints,.wallWork,.wallMovies{display:block}
@@ -1019,8 +1025,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .wallMovies figure,.wallMovies figure+figure{margin-top:0;width:100%}
  .wallMovies .wallPhoto{order:1}
  .wallMovies .motion{max-width:min(100%,45vh,412px)}
- .wallWeb .shortcuts{grid-template-columns:repeat(3,1fr)}
- .wallWeb .shortcuts a{font-size:clamp(11px,3.1vw,13px)}
+ .wallWeb .shortcuts,.rigWeb .shortcuts{grid-template-columns:repeat(3,1fr)}
+ .wallWeb .shortcuts a,.rigWeb .shortcuts a{font-size:clamp(11px,3.1vw,13px)}
  .wallTag h3,.wallLearn h3,.wallWeb .wallJoints .wallTag h3{font-size:18px}
  .wallLearn p,.wallWeb figure p{font-size:15px}
  .wallWork .wallPhoto+.wallPhoto{margin-top:25px}
@@ -1104,32 +1110,11 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tracking .rigDetails{display:flex;flex-direction:column}
 .tracking .rigHelp{font-family:var(--sans)}
 @media screen{
- #pr03{max-width:clamp(788px,119svh,1248px)}
- #pr03 .tracking{margin-top:clamp(30px,3.2vw,48px)}
- #pr03 .rigHeading{margin-bottom:clamp(28px,3vw,44px)}
- 
- #pr03 .rigNote{margin-top:auto}
- #pr03 .rigStrip{padding-bottom:24px}
  .tracking .rigHero .filmBox{width:100%}
- .tracking .rigHeading h2{font-size:clamp(31px,3.3vw,46px)}
- .tracking .rigHeading .kicker i span{font-weight:500}
- .tracking .rigHero{align-self:start;position:sticky;top:clamp(0px,calc(9svh - 72px),12px)}
- .tracking .rigNote p{text-wrap:balance}
  .tracking .playClip span{bottom:auto;top:4%}
  .tracking .rigHero .playClip:focus-visible{outline-color:var(--warm)}
 }
-@media screen and (min-width:761px) and (max-width:1100px){
- .tracking .rigLayout{gap:3.8%}
- .tracking .rigStrip{row-gap:14px}
- .tracking .rigNote{padding:18px 20px}
- .tracking .rigNote h3{margin:6px 0 8px}
- .tracking .rigNote p{font-size:14px}
- .tracking .rigNote .kicker{font-size:12px}
- .tracking .cue{font-size:13px}
- #pr03 .rigStrip{padding-bottom:14px}
-}
 @media screen and (min-width:761px) and (max-height:840px){
- .tracking .rigLayout{grid-template-columns:min(43%,max(138px,calc(56.25svh - 43px))) minmax(0,1fr)}
  .tracking .rigHero .sectionLine b{font-size:18px}
  .tracking .rigHero .sectionLine{padding-bottom:10px;margin-bottom:16px}
  .tracking .rigDetails .sectionLine{padding-bottom:10px;margin-bottom:16px}
@@ -1144,35 +1129,23 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .tracking .rigLayout{display:block}
  .tracking .rigHero{position:static;max-width:min(100%,456px,46svh);margin-inline:auto}
  .tracking .rigDetails{max-width:580px;margin:36px auto 0}
- .tracking .rigNote{padding:20px 22px}
- .tracking .rigNote h3{margin:5px 0 9px}
  .tracking .sectionLine{margin-bottom:14px;padding-bottom:10px}
  .tracking .rigHero figcaption{font-size:14px}
- .tracking .rigHeading h2{font-size:clamp(24px,4.6vw,31px)}
- .tracking .rigHeading p{font-size:15px}
  .tracking .sectionLine i{font-size:12px}
  .tracking .rigStrip{row-gap:16px}
  .tracking .rigMoment figcaption{margin-top:2px}
  .tracking .cue{font-size:12px;min-width:0;gap:3px}
  .tracking .rigMoment .lens{width:28px;height:28px;right:6px;top:6px}
  .tracking .rigMoment .lens svg{width:17px}
- #pr03 .rigStrip{padding-bottom:18px}
 }
 @media screen and (max-width:520px){
- .tracking .rigHeading h2{font-size:clamp(25px,6.25vw,31px)}
- .tracking .rigHeading h2 span{display:block;height:5px;overflow:hidden;font-size:0}
- .tracking .rigHeading h2{margin:12px 0}
  .tracking .rigMoment b{font-size:14px}
- .tracking .rigNote{padding:18px}
  .tracking .rigHero{max-width:min(100%,46svh)}
 }
 @media screen and (max-width:370px){
  .tracking .rigMoment b{font-size:13px}
  .tracking .cue{font-size:11px;gap:2px}
- .tracking .rigNote h3{font-size:16px}
- .tracking .rigNote{padding:16px}
  .tracking .rigHero{max-width:100%}
- .tracking .rigHeading h2{font-size:23px}
 }
 @media print{
  .tracking .rigHeading h2{font-size:23pt;margin:2.7mm 0 2.25mm}
@@ -1214,48 +1187,22 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .techStory h3 i{font-size:1.11em;color:var(--gold);white-space:nowrap;font-weight:650;letter-spacing:-.035em}
 .techStory p{text-wrap:pretty;line-height:1.74}
 @media screen{
- .tracking .rigHeading h2{text-wrap:balance}
- #pr03 .rigSystem{border-top:1px solid var(--line);padding-top:clamp(34px,4.7vw,66px);margin-top:clamp(48px,5.8vw,78px)}
- .rigControlLink{display:inline-flex;gap:14px;align-items:center;color:var(--gold);font-weight:600;padding:10px 0 0;font-size:14px;min-height:44px}
- .rigControlLink:hover{text-decoration:underline;text-underline-offset:4px}
- .rigControlLink svg{width:16px;height:16px}
- .tracking .rigHeading h2{font-size:clamp(29px,min(3.22vw,4.3svh),46px)}
- .tracking .rigHeading p{text-wrap:pretty}
- .tracking .rigNote.rigScope{margin-top:auto}
  .rigVector:focus-visible{outline-offset:-2px}
  .rigCards .techStory p{font-size:clamp(15px,1.18vw,17px)}
 }
 @media screen and (min-width:761px) and (max-width:1100px){
- .tracking .rigNote.rigScope{padding:18px}
- .tracking .rigScope h3{margin-bottom:10px}
- .tracking .rigScope p+p{margin:9px 0 0;padding-top:9px}
- .tracking .rigHeading h2{font-size:clamp(28px,3.5vw,36px)}
  .rigCards{gap:12px}
 }
 @media screen and (max-width:760px){
- .tracking .rigHeading h2{font-size:clamp(24px,4.4vw,30px)}
- .tracking .rigHeading h2 span{display:block;height:5px;overflow:hidden;font-size:0}
- .tracking:not(.rigSystem) .rigHeading h2 span{display:inline;font-size:inherit}
- .tracking:not(.rigSystem) .rigHeading h2 b{display:block}
- .tracking.rigSystem .rigHeading h2{font-size:clamp(21px,6.15vw,30px)}
- .tracking .rigHeading .kicker{font-size:11.5px;gap:10px;letter-spacing:.05em}
- .tracking .rigHeading .kicker i{padding-right:10px}
- .tracking .rigHeading h2{text-wrap:pretty}
- .tracking .rigHeading .kicker i span{display:none}
  .rigBoard{padding:14px}
  .rigVector .rigFlow{display:none}
  .rigVector .rigFlow.slim{display:block;max-width:510px;margin:0 auto}
  .rigCards{grid-template-columns:minmax(0,1fr);gap:11px}
  .rigHighlights{margin-top:29px}
- .tracking .rigNote.rigScope{padding:20px}
  .tracking .rigScope p,.rigCards .techStory p{font-size:15px}
  .techStory h3{font-size:18px}
 }
 @media screen and (max-width:505px){
- .tracking .rigHeading h2{font-size:clamp(23px,6.4vw,30px)}
- .tracking .rigHeading h2{text-wrap:balance}
- .tracking .rigHeading .kicker{font-size:clamp(10px,2.9vw,12px)}
- .tracking .rigNote.rigScope{padding:16px}
  .rigCards .techStory{padding:16px}
  .rigBoard{padding:13px 9px}
  .rigCards .techStory h3{font-size:clamp(16px,4.45vw,18px);gap:.54em}
@@ -1318,10 +1265,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .rigBase:hover,.specSrc:hover,.rigEvidence:hover,.rigRelease:hover .repoSlug span{text-decoration:underline;text-underline-offset:4px}
  .rigSpecs summary:hover{color:var(--gold)}
  .rigSpecs summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
- #pr03 .rigNote.rigScope p{text-wrap:pretty}
- .rigScope a{font-size:.98em}
  .rigProof .rigEvidence{font-size:clamp(16px,1.4vw,20px)}
- .tracking .rigHeading p{font-size:clamp(16px,1.3vw,18px)}
  .rigHero figcaption b{font-size:1.04em}
 }
 @media screen and (max-width:1000px){
@@ -1351,14 +1295,8 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .rigSpecs dd,.rigSpecs dt{font-size:15px}
  .rigSpecs .specSrc{margin-left:14px}
  .tracking .rigHero figcaption{font-size:14px}
- .tracking:not(.rigSystem) .rigHeading h2 b{display:block}
- .rigSystem .rigHeading h2 span{display:inline;width:auto;height:auto;font-size:inherit}
- .tracking.rigSystem .rigHeading h2{font-size:clamp(20px,5.45vw,32px)}
 }
 @media screen and (max-width:370px){
- .tracking.rigSystem .rigHeading h2 span{display:block;height:3px;font-size:0}
- .tracking.rigSystem .rigHeading h2{font-size:clamp(21px,6.8vw,25px)}
- .tracking .rigScope .rigBase{font-size:13px}
  .rigProof span{font-size:12px}
  .rigProof i{font-size:19px}
  .rigProof>div:nth-of-type(odd){padding-left:9px}
@@ -1409,30 +1347,9 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .rigBase svg{width:.98em;height:.98em}
 #pr03 .rigProof i{font-family:var(--mono),var(--sans)}
 @media screen{
- #pr03 .rigNote.rigScope p,.tracking .rigHero .rigPrivacy{text-wrap:balance}
  .rigCards .techStory h3 i{font-size:.9em}
  .rigCards .techStory h3{letter-spacing:-.018em}
  .rigCards .techStory p{max-width:33em;text-wrap:balance}
- .rigSystem .rigProof{margin-top:24px;padding-top:26px}
-}
-@media screen and (max-width:850px){
- .rigIntro{display:block}
- .rigIntro>span{display:block;padding:0;margin:7px 0 0;border:0;line-height:1.7}
-}
-@media screen and (max-width:700px){
- .rigLead span:first-child{width:100%}
- .rigLead span:nth-child(2):before{display:none}
- .rigLead span+span:before{padding:0 .58em}
- #pr03 .rigLead,.tracking .rigHeading .rigIntro{font-size:clamp(14px,3.9vw,16px)}
- .tracking .rigHeading .rigIntro strong{gap:.66em}
- .tracking .rigHeading .rigIntro>span{font-size:1em}
- .rigSystem .rigProof{padding-top:16px}
- #pr03 .rigHeading h2{letter-spacing:-.036em}
-}
-@media screen and (max-width:362px){
- #pr03 .rigIntro strong{font-size:13.5px}
- .rigLead span+span:before{padding:0 .43em}
- #pr03 .rigSystem .rigHeading h2{font-size:21px}
 }
 @media print{
  .rigIntro>span{padding-left:.96em;margin-left:.96em}
@@ -1456,13 +1373,101 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  .rigProof i{font-size:14.4pt}
  .rigProof a{font-size:9.6pt}
 }
-@media screen and (min-width:355px) and (max-width:530px),screen and (min-width:761px) and (max-width:1210px){
- #pr03 .rigNote.rigScope p,.tracking .rigHero .rigPrivacy{white-space:pre-line;text-wrap:wrap}
-}
 @media screen and (min-width:372px) and (max-width:530px),screen and (min-width:827px) and (max-width:1140px){
  #pr03 .rigCards .techStory p{text-wrap:wrap;white-space:pre-line}
 }
-@media screen and (max-width:354px){#pr03 .rigNote.rigScope p{font-size:14px}}
+/* Rig-Arm uses the same responsive cover, directory and panels as WALL-E. */
+.rigPrint{display:none}
+@media print{.rigPrint{display:contents}}
+@media screen{
+ .rigWeb .wallCover img{aspect-ratio:4/5;object-position:50% 66%}
+ .rigWeb .wallName{flex-wrap:wrap;gap:6px clamp(14px,1.5vw,22px)}
+ .rigWeb .wallName span{font:500 clamp(16px,1.43vw,19px)/1.5 var(--sans);letter-spacing:0}
+ .rigWeb .wallLine span{display:block}
+ .rigWeb .wallBrief p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1em;align-items:baseline}
+ .rigWeb .wallBrief b{color:#fffefa;font-weight:600;white-space:nowrap}
+ .rigWeb .wallBrief p+p{margin-top:2px}
+ .rigWeb .wallBrief p span{white-space:pre-line;text-wrap:pretty}
+ .rigWeb .wallBrief p:first-child{min-height:44px;margin-block:calc(.925em - 22px);align-items:center}
+ .rigWeb .rigBase{min-height:44px;display:inline-flex;align-items:center;gap:.45em;width:max-content;color:inherit}
+ .rigWeb .rigBase svg,.rigWeb .rigGit svg{color:var(--warm)}
+ .rigActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(15px,2vw,30px);margin-top:clamp(25px,2.6vw,38px)}
+ .rigActions .watch{margin-top:0}
+ .rigActions .watch svg{fill:none}
+ .rigGit{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:550;min-height:46px}
+ .rigGit:hover{color:var(--warm);text-decoration:underline;text-underline-offset:5px}
+ .rigWeb .rigBase:focus-visible,.rigWeb .rigActions a:focus-visible{outline-color:var(--warm)}
+ .rigWeb .cue{min-height:44px}
+ .rigWeb .rigTalk{border-top:1px solid var(--line);padding-top:14px;margin-top:auto;font-size:15px}
+ .rigWeb .rigTalk b{margin-right:1em;white-space:nowrap}
+ .rigWeb .rigStrip{padding-bottom:14px}
+ .rigWeb .rigProof{border-top:0;margin-top:0;padding-top:0}
+ .rigWeb .rigEvidence{min-height:44px}
+ .rigWeb .rigRelease{margin-top:clamp(22px,2.7vw,40px)}
+ .rigWeb .rigSpecs{margin-top:clamp(25px,3.1vw,44px)}
+ .rigWeb .rigHero .rigPrivacy{white-space:pre-line}
+}
+@media screen and (min-width:761px){
+ .rigWeb .rigLayout{grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:4.4%}
+ .rigWeb .rigHero{align-self:start;position:sticky;top:72px}
+ .rigWeb .filmBox{max-width:max(120px,calc(56.25svh - 83px));margin-inline:auto}
+}
+@media screen and (min-width:1050px){
+ .rigWeb .wallHero .wallLine{line-height:1.55;margin:14px 0 calc(5px + clamp(26px,3.1vw,46px) - 1.3em)}
+}
+@media screen and (min-width:801px) and (max-width:1049px){
+ .rigWeb .wallHero .wallLine{line-height:1.5;margin:10px 0 15px}
+}
+@media screen and (min-width:801px) and (max-width:872px){
+ .rigWeb .wallText{padding-block:18px}
+ .rigWeb .wallName{row-gap:3px}
+ .rigWeb .wallHero .kicker{margin-bottom:12px}
+ .rigWeb .wallHero .rigActions{margin-top:16px}
+}
+@media screen and (max-width:1049px){
+ .rigWeb .wallName span{font-size:16px}
+ .rigWeb .wallBrief p{gap:.72em}
+ .rigWeb .rigActions{margin-top:20px}
+ .rigWeb .watch{padding:0 13px;gap:7px}
+ .rigWeb .rigTalk{font-size:14px}
+}
+@media screen and (max-width:800px){
+ .rigWeb .wallBrief p:first-child{margin-block:calc(.825em - 22px)}
+ .rigWeb .wallName span{font-size:15px}
+ .rigWeb .rigActions{margin-top:16px;gap:5px 16px}
+ .rigWeb .watch,.rigWeb .rigGit{font-size:13px;gap:5px}
+}
+@media screen and (min-width:661px) and (max-width:800px){
+ .rigWeb .wallHero .wallLine{margin:8px 0 10px;font-size:clamp(13.5px,2.06vw,15px);line-height:1.5}
+ .rigWeb .wallHero .wallBrief p{font-size:13.75px}
+ .rigWeb .wallName{row-gap:2px}
+ .rigWeb .wallText{padding-block:14px}
+ .rigWeb .wallHero .kicker{margin-bottom:8px}
+ .rigWeb .rigActions{margin-top:12px}
+}
+@media screen and (max-width:760px){
+ .rigWeb .rigHero{max-width:min(100%,456px,max(120px,calc(56.25svh - 45px)))}
+ .rigWeb .rigTalk{margin-top:0}
+ .rigWeb .rigProof{padding-bottom:0}
+}
+@media screen and (max-width:660px){
+ .rigWeb .wallCover img{aspect-ratio:1/1.1;object-position:50% 59%}
+ .rigWeb .wallName{display:grid;gap:5px}
+ .rigWeb .wallName span{font-size:clamp(14px,4.15vw,18px)}
+ .rigWeb .wallLine{font-size:clamp(13px,3.72vw,16px)}
+ .rigWeb .wallBrief p{font-size:14px}
+ .rigWeb .wallBrief p span{white-space:pre-line;text-wrap:pretty}
+}
+@media screen and (max-width:370px){
+ .rigWeb .rigActions{column-gap:12px}
+ .rigWeb .watch{padding:0 9px}
+ .rigWeb .wallBrief p span{white-space:normal;text-wrap:balance}
+ .rigWeb .wallLine{font-size:clamp(12.5px,3.8vw,14px);letter-spacing:-.024em}
+}
+@media screen and (min-width:761px) and (max-height:540px){
+ .rigWeb .rigHero{position:static}
+ .rigWeb .filmBox{max-width:max(120px,calc(56.25svh - 45px))}
+}
 </style>
 <script>
 function systemMap(narrow=false){
@@ -1501,16 +1506,17 @@ const topbar=`<header class="wrap"><div class="identity">${mark}<div><h1>${brand
 const runhead=(id,t)=>`<div class="run printOnly"><span>${mark} ${PROFILE.name?brand+"　 /　":""}AI 硬件与全栈作品集</span><span>PROJECT ${esc(id)} 　 ${esc(t)}</span></div>`;
 const page=(cls,content,id="01",name="噔噔 · DengDeng")=>`<section class="page ${cls}">${runhead(id,name)}${content}<div class="folio printOnly"><span>${esc(PROFILE.intent)}</span><span></span></div></section>`;
 const arrow=icon('<path d="m5 9 7 7 7-7"/>',19);
+const chapterPrefix=x=>x.id==="03"?"rig-":x.id==="02"?"wall-":"";
 function dock(x=p){
- const prefix=x.id==="01"?"":"wall-";
+ const prefix=chapterPrefix(x);
  return `<nav class="dock screen" aria-label="${esc(x.title)}模块目录">
  <div class="shortcuts">${x.modules.map((m,i)=>`<a href="#${prefix||'mod-'}${num(i+1)}" data-go="${i}" aria-controls="${prefix}content-${i}" aria-label="${num(i+1)} ${esc(m.title)}"><i>${num(i+1)}</i><span>${esc(m.short)}</span></a>`).join("")}</div>
  <div class="unfold"><button type="button" id="${prefix}unfold" data-all="open" aria-label="全部展开"><span>全部</span>展开${arrow}</button><button type="button" id="${prefix}fold" data-all="close" aria-label="全部收起"><span>全部</span>收起${arrow}</button></div>
  </nav>`;
 }
 function panel(i,body,x=p){
- const m=x.modules[i],id=num(i+1),prefix=x.id==="01"?"":"wall-";
- const open=i===0&&x.id==="02";
+ const m=x.modules[i],id=num(i+1),prefix=chapterPrefix(x);
+ const open=i===0&&(x.id==="02"||x.id==="03");
  return `<section id="${prefix||'mod-'}${id}" class="chapter${open?'':' folded'}" data-index="${i}">
  <h2 class="screen chapterLabel"><button class="foldHead" type="button" aria-expanded="${open}" id="${prefix}head-${i}" aria-controls="${prefix}content-${i}">
  <i>${id}</i><span class="chapterName">${esc(m.title)}</span><span class="chapterIntro">${esc(m.summary)}</span><span class="indicator">${arrow}</span>
@@ -1728,67 +1734,102 @@ function rigDetails(x){
  <dl>${n.rows.map(([h,p])=>`<div><dt>${esc(h)}</dt><dd>${esc(p)}</dd></div>`).join("")}</dl>
  ${rigOutbound(r.url+"/blob/"+r.revision+"/"+n.path,"查看"+(n.path.endsWith(".md")?"复验记录":"对应源码")+northEast,"specSrc","打开 GitHub · "+n.title)}</details>`).join("")}</div>`;
 }
-function rigArchitecture(x){
- const {control:c,repo:r}=x;
+function rigControl(x){
+ const c=x.control;
  const cards=c.cards.map(({title,body},i)=>`<section class="techStory"><h3><i>${num(i+1)}</i>${esc(title)}</h3><p>${esc(body)}</p></section>`).join("");
- const content=`<div class="rigHeading">
-   <div class="kicker"><i><span class="screen">PROJECT 03　</span>五轴控制</i>CONTROL ARCHITECTURE</div>
-   <h2>${esc(x.title)}<span aria-hidden="true"> · </span>${esc(c.title)}</h2>
-   <p class="rigLead">${c.lead.split(' · ').map(t=>`<span>${esc(t)}</span>`).join("")}</p>
- </div>
- <div class="rigBoard">
+ return `<div class="rigBoard">
   <button class="mapButton rigVector" type="button" data-pic="rigMap" aria-label="放大查看立体跟随范围与五轴控制链路">${rigMap()}${rigMap(true)}</button>
  </div>
  <div class="rigHighlights">
   <div class="sectionLine"><b>核心工程能力</b><i>ENGINEERING</i></div>
   <div class="rigCards">${cards}</div>
- </div>
- <div class="rigProof">
+ </div>`;
+}
+function rigMeasures(x){
+ const {repo:r,control:c}=x;
+ return `<div class="rigProof">
   ${rigOutbound(r.url,"仓库离线仿真"+northEast,"rigEvidence","打开 Rig-Arm 开源仓库，查看离线仿真说明")}
   ${c.proof.map(([n,t])=>`<div><i>${esc(n)}</i><span>${esc(t)}</span></div>`).join("")}
- </div>${rigDetails(x)}`;
+ </div>`;
+}
+function rigArchitecture(x){
+ const c=x.control;
+ const content=`<div class="rigHeading">
+   <div class="kicker"><i>五轴控制</i>CONTROL ARCHITECTURE</div>
+   <h2>${esc(x.title)}<span aria-hidden="true"> · </span>${esc(c.title)}</h2>
+   <p class="rigLead">${c.lead.split(' · ').map(t=>`<span>${esc(t)}</span>`).join("")}</p>
+ </div>
+ ${rigControl(x)}${rigMeasures(x)}`;
  return page("tracking rigSystem",content,x.id,x.title);
 }
-function trackingProject(x){
+function rigCover(x){
+ const r=x.repo;
+ const down=icon('<path d="M12 4v16M5 13l7 7 7-7"/>',18);
+ return `<div class="wallHero">
+  <div class="wallText">
+   <div class="kicker"><i>PROJECT ${esc(x.id)}</i>${esc(x.category)}</div>
+   <div class="wallName"><h2>${esc(x.title)}</h2><span>${esc(x.subtitle)}</span></div>
+   <p class="wallLine"><span>${esc(x.range)} ${esc(x.effect)}。</span><span>${esc(x.intro)}</span></p>
+   <div class="wallRole">${esc(r.license)} 开源</div>
+   <div class="wallBrief">
+    <p><b>开源基线</b>${rigOutbound(r.upstream,esc(r.base)+northEast,"rigBase","查看陆吾智能开源底座")}</p>
+    <p><b>个人实现</b><span>${esc(x.description)}</span></p>
+   </div>
+   <div class="rigActions"><a href="#rig-01" data-go="0" class="watch">查看实机演示${down}</a>
+    ${rigOutbound(r.url,"GitHub 开源仓库"+northEast,"rigGit","GitHub 开源仓库 · Rig-Arm")}</div>
+  </div>${photo(x.clip.poster,"wallCover")}
+ </div>`;
+}
+function rigDemo(x,print=false){
  const clip=x.clip, cover=IMAGES[clip.poster], desc=esc(CAPTIONS[clip.poster]);
  const play=icon('<path d="M7 4 20 12 7 20Z"/>',16);
  const strip=x.frames.map(f=>{
    const time=f.at.toFixed(1).padStart(4,"0");
    return `<figure class="rigMoment">${photo(f.key)}
     <figcaption><b>${esc(f.title)}</b>
-      <button class="screen cue" type="button" data-rig-time="${f.at}" aria-label="从 ${f.at} 秒播放${esc(f.title)}">${play}<i>00:${time}</i></button>
-      <i class="printOnly">00:${time}</i>
+      ${print?`<i class="printOnly">00:${time}</i>`:`<button class="screen cue" type="button" data-rig-time="${f.at}" aria-label="从 ${f.at} 秒播放${esc(f.title)}">${play}<i>00:${time}</i></button>`}
     </figcaption></figure>`;
  }).join("");
- const content=`<div class="rigHeading">
-  <div class="kicker"><i><span class="screen">PROJECT 03　</span>实机与开源</i>${esc(x.en)}</div>
-  <h2>${esc(x.title)}<span aria-hidden="true"> · </span>${esc(x.subtitle).replace("人脸追踪与语音交互","<b>人脸追踪与语音交互</b>")}</h2>
-  <p class="rigIntro"><strong>${esc(x.range)}<span>${esc(x.effect)}</span></strong><span>${esc(x.intro)}</span></p>
-  ${rigRelease(x)}
- </div>
- <div class="rigLayout">
-  <figure class="rigHero">
-   <div class="sectionLine wallTag"><b>整机随动实拍</b><i class="screen">${esc(clip.duration)}</i><i class="printOnly">VIDEO STILL</i></div>
-   <div class="filmBox screen">
+ const media=print?`<img class="rigPoster printOnly" alt="${desc}" src="${cover}">`:`<div class="filmBox screen">
      <video aria-label="Rig-Arm 五轴桌面机械臂随动演示" src="${esc(clip.src)}" poster="${cover}" preload="none" controls playsinline muted></video>
      <button type="button" class="playClip" aria-label="播放实机演示 · Rig-Arm"><img alt="" src="${cover}"><span>${play}播放演示</span></button>
-   </div>
-   <img class="rigPoster printOnly" alt="${desc}" src="${cover}">
+   </div>`;
+ const description=print?`<section class="rigNote rigScope">
+    <h3>${esc(x.role)}</h3>
+    <p><b>陆吾智能</b>${rigOutbound(x.repo.upstream,esc(x.repo.base)+northEast,"rigBase","查看陆吾智能开源底座")}<br>${esc(x.foundation)}</p>
+    <p><b>自主实现</b>${esc(x.description)}</p>
+    <p><b>语音交互</b>${esc(x.response)}</p>
+    </section>`:
+   `<p class="rigTalk"><b>语音交互</b>${esc(x.response).replace("\n","")}</p>`;
+ return `<div class="rigLayout">
+  <figure class="rigHero">
+   <div class="sectionLine wallTag"><b>整机随动实拍</b><i class="screen">${esc(clip.duration)}</i><i class="printOnly">VIDEO STILL</i></div>
+    ${media}
    <figcaption><b>${esc(x.structure)}</b><span class="rigPrivacy">${esc(x.privacy)}</span></figcaption>
   </figure>
   <div class="rigDetails">
    <div class="sectionLine"><b>四向追踪分镜</b><i class="screen rigHelp">点击时间回看</i><i class="printOnly">MOTION SEQUENCE</i></div>
    <div class="rigStrip">${strip}</div>
-   <section class="rigNote rigScope">
-    <h3>${esc(x.role)}</h3>
-    <p><b>陆吾智能</b>${rigOutbound(x.repo.upstream,esc(x.repo.base)+northEast,"rigBase","查看陆吾智能开源底座")}<br>${esc(x.foundation)}</p>
-    <p><b>自主实现</b>${esc(x.description)}</p>
-    <p><b>语音交互</b>${esc(x.response)}</p>
-    <button class="screen rigControlLink" type="button" data-control-jump>查看控制链路${icon('<path d="M12 3v17m-7-7 7 7 7-7"/>',16)}</button>
-   </section>
+    ${description}
   </div>
  </div>`;
- return `<article id="pr03" class="project wrap">${page("tracking",content,x.id,x.title)}${rigArchitecture(x)}</article>`;
+}
+function trackingProject(x){
+ const chapters=[
+  '<div class="tracking">'+rigDemo(x)+rigRelease(x)+'</div>',
+  '<div class="tracking">'+rigControl(x)+'</div>',
+  rigMeasures(x)+rigDetails(x)
+ ].map((html,i)=>panel(i,html,x)).join("");
+ const web=`<div class="rigWeb screen">${dock(x)}${rigCover(x)}
+  <div class="chapters" id="rig-chapters">${chapters}</div></div>`;
+ const content=`<div class="rigHeading">
+  <div class="kicker"><i>实机与开源</i>${esc(x.en)}</div>
+  <h2>${esc(x.title)}<span aria-hidden="true"> · </span>${esc(x.subtitle).replace("人脸追踪与语音交互","<b>人脸追踪与语音交互</b>")}</h2>
+  <p class="rigIntro"><strong>${esc(x.range)}<span>${esc(x.effect)}</span></strong><span>${esc(x.intro)}</span></p>
+  ${rigRelease(x)}
+ </div>${rigDemo(x,true)}`;
+ const print=`<div class="rigPrint">${page("tracking",content,x.id,x.title)}${rigArchitecture(x)}</div>`;
+ return `<article id="pr03" class="project wrap">${web}${print}</article>`;
 }
 function reviewCue(button){
  const v=$("#pr03 video");if(!v)return;
@@ -1798,8 +1839,13 @@ function reviewCue(button){
  v.play().catch(()=>{});
 }
 function keepDemoInView(v){
- const rect=v.getBoundingClientRect();
- if(rect.top<0||rect.bottom>innerHeight)v.scrollIntoView({block:"center",behavior:"instant"});
+ const rect=v.getBoundingClientRect(),dockHeight=$("#pr03 .dock").offsetHeight;
+ const heading=v.closest("figure").querySelector(".sectionLine").getBoundingClientRect();
+ const offset=rect.top-heading.top,fit=dockHeight+offset+rect.height+13<=innerHeight;
+ if(rect.top<dockHeight||rect.bottom>innerHeight||(fit&&heading.top<dockHeight)){
+   const extra=fit?offset+8:Math.max(0,(innerHeight-dockHeight-rect.height)/2);
+   window.scrollTo({top:scrollY+rect.top-dockHeight-extra,behavior:"instant"});
+ }
 }
 function secondary(x){
  const id=esc(x.id),name=esc(x.title),subtitle=esc(x.en),k="project"+id;
@@ -1825,7 +1871,7 @@ const modal=$("#lightbox"), stage=$("#stage"), pane=$("#pane");
 function galleryFor(id){
  if(id==="01")return lampGallery;
  if(id==="02")return PORTFOLIO_PROJECTS[1].gallery;
- if(id==="03")return [...rig.frames.map(f=>f.key),"rigMap"];
+ if(id==="03")return [rig.clip.poster,...rig.frames.map(f=>f.key),"rigMap"];
  return ["project"+id];
 }
 function pauseDemos(except){
@@ -1901,11 +1947,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.id){choose(b.dataset.id);return}
  if(b.hasAttribute("data-rig-time")){reviewCue(b);return}
- if(b.hasAttribute("data-control-jump")){
-   const area=$("#pr03 .rigSystem");
-   pauseDemos();area.scrollIntoView({block:"start",behavior:"instant"});
-   const h=area.querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true});return;
- }
+
  if(b.dataset.inspect){view(b.dataset.inspect,true);return}
  if(b.dataset.pic){view(b.dataset.pic);return}
  switch(b.id){
@@ -1942,6 +1984,10 @@ function chapterMenu(root){
   const margin=directory.getBoundingClientRect().height+42;
   let n=chapters.findIndex(x=>{let r=x.getBoundingClientRect();return !x.classList.contains("folded")&&r.top<=margin&&r.bottom>margin});
   if(n===-1)n=chapters.findIndex(x=>{let r=x.getBoundingClientRect();return !x.classList.contains("folded")&&r.top<innerHeight*.52&&r.bottom>margin});
+  if(root.id==="pr03"&&scrollY>0&&Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-1){
+   // The last chapter can fit below the previous one without reaching the sticky directory.
+   n=chapters.findLastIndex(el=>!el.classList.contains("folded"));
+  }
   if(n===lastIndex)return;lastIndex=n;
   jumpLinks.forEach((a,i)=>{if(i===n)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
  }
@@ -1957,17 +2003,17 @@ function chapterMenu(root){
   el.classList.toggle("folded",!expanded);
   b.setAttribute("aria-expanded",String(expanded));
  }
- function alignTop(el){
+ function alignTop(el,smooth=false){
   if(!root.classList.contains("active"))return;
   const offset=directory.offsetHeight+11;
-  window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-offset,behavior:"instant"});
+  window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-offset,behavior:smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"instant"});
  }
- function openAt(i,focus=false,write=true){
+ function openAt(i,focus=false,write=true,smooth=false){
   togglePanel(i,true);syncButtons();
   const el=chapters[i];
   if(write)history.replaceState(null,"","#"+el.id);
   if(focus)el.querySelector(".foldHead").focus({preventScroll:true});
-  alignTop(el);
+  alignTop(el,smooth);
  }
  function setEvery(open){
   const first=chapters[0],pastHero=first.getBoundingClientRect().top<=directory.offsetHeight+80;
@@ -1986,15 +2032,16 @@ function chapterMenu(root){
  }));
  root.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
-  e.preventDefault();openAt(Number(a.dataset.go),true);
-  if(a.classList.contains("watch"))alignTop(root.querySelector(".motion"));
+  const watch=a.classList.contains("watch");
+  e.preventDefault();openAt(Number(a.dataset.go),true,true,watch&&root.id==="pr03");
+  if(watch&&root.id==="pr02")alignTop(root.querySelector(".motion"));
  }));
  unfold.addEventListener("click",()=>setEvery(true));
  fold.addEventListener("click",()=>setEvery(false));
  syncButtons();
  return {chapters,group,schedule,alignTop,openAt};
 }
-const menus={"01":chapterMenu($("#pr01")),"02":chapterMenu($("#pr02"))};
+const menus={"01":chapterMenu($("#pr01")),"02":chapterMenu($("#pr02")),"03":chapterMenu($("#pr03"))};
 function scheduleMenu(){menus[$(".project.active")?.id.slice(2)]?.schedule()}
 window.addEventListener("scroll",scheduleMenu,{passive:true});
 window.addEventListener("resize",scheduleMenu);
@@ -2003,7 +2050,7 @@ function route(){
  const key=location.hash.slice(1);
  if(key==="app"&&$(".project.active")){choose($(".project.active").id.slice(2));return}
  const project=projects.find(x=>"pr"+x.id===key);
- const id=project?.id||(key.startsWith("wall-")?"02":"01");
+ const id=project?.id||(key.startsWith("rig-")?"03":key.startsWith("wall-")?"02":"01");
  choose(id,false);
  const menu=menus[id];
  if(!project&&menu){
